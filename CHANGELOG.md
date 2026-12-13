@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.0-alpha.0 (unreleased)
+## 1.0.0 (2026-12-13)
 
 A rebuild from abhi.work V3. Nothing from 0.1 carries over.
 
