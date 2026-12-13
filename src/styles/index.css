@@ -1,7 +1,14 @@
 /* Everything: tokens, type classes and component styles. Import once, as joyride/styles.css. */
 @import './tokens.css';
+@import './foundation.css';
 @import './components.css';
 @import './forms.css';
 @import './overlays.css';
 @import './navigation.css';
 @import './display.css';
+@import './controls.css';
+@import './feedback.css';
+@import './data.css';
+@import './media.css';
+@import './prose.css';
+@import './editor.css';

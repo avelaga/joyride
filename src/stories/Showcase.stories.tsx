@@ -4,7 +4,25 @@ import {
   Accordion,
   AccordionItem,
   Badge,
+  Banner,
+  BoldIcon,
   Breadcrumb,
+  ChipGroup,
+  Combobox,
+  Delta,
+  FileDrop,
+  ItalicIcon,
+  Kbd,
+  QuoteIcon,
+  Stat,
+  StatGroup,
+  StatusIndicator,
+  TagInput,
+  ToggleButton,
+  ToggleChip,
+  Toolbar,
+  ToolbarGroup,
+  ToolbarSeparator,
   Button,
   Card,
   Checkbox,
@@ -93,6 +111,7 @@ function Page() {
   const { toast } = useToast();
   const [sending, setSending] = useState(false);
   const [page, setPage] = useState(1);
+  const [tags, setTags] = useState(['design systems', 'film']);
 
   const sayHi = () => {
     setSending(true);
@@ -337,6 +356,81 @@ function Page() {
             description="Prints and shirts ship within a week of a drop."
             action={<Button href="#">Shop merch</Button>}
           />
+        </Section>
+
+        <Section label="Tools">
+          <Banner tone="warning" title="Changes not deployed">
+            Two posts changed since the last build. Rebuild to put them live.
+          </Banner>
+          <Stack direction="row" gap={24} wrap align="center">
+            <StatusIndicator tone="info" pulse progress="3/40">
+              Categorizing
+            </StatusIndicator>
+            <StatusIndicator tone="success">Live</StatusIndicator>
+            <StatusIndicator tone="danger">Build failed</StatusIndicator>
+          </Stack>
+          <StatGroup>
+            <Stat label="Spent" value="$2,140" delta={<Delta current={2140} previous={1982} invert comparedTo="last month" />} sub="May 2026" />
+            <Stat label="Saved" value="$1,310" delta={<Delta current={1310} previous={1205} comparedTo="last month" />} />
+            <Stat label="Savings rate" value="38%" delta={<Delta current={38} previous={37.6} mode="abs" threshold={1} comparedTo="last month" />} />
+          </StatGroup>
+          <ChipGroup label="Film" collapse onClear={() => undefined}>
+            {['Portra 400', 'Portra 160', 'HP5', 'Tri-X', 'Ektar 100', 'Gold 200', 'CineStill 800T', 'Delta 3200'].map((f, i) => (
+              <ToggleChip key={f} count={[412, 96, 230, 88, 140, 61, 52, 19][i]} defaultPressed={i === 0}>
+                {f}
+              </ToggleChip>
+            ))}
+          </ChipGroup>
+          <Grid minItem="280px" gap={24} style={{ alignItems: 'start' }}>
+            <TagInput label="Tags" value={tags} onChange={setTags} suggestions={['design systems', 'film', 'tools', 'notes']} />
+            <Combobox
+              label="Category"
+              placeholder="Search categories"
+              options={[
+                { value: 'groceries', label: 'Groceries', group: 'Food' },
+                { value: 'dining', label: 'Dining out', group: 'Food' },
+                { value: 'flights', label: 'Flights', group: 'Travel' },
+                { value: 'rent', label: 'Rent', group: 'Home' },
+              ]}
+            />
+          </Grid>
+          <Toolbar aria-label="Formatting">
+            <ToolbarGroup>
+              <ToggleButton label="Bold">
+                <BoldIcon />
+              </ToggleButton>
+              <ToggleButton label="Italic">
+                <ItalicIcon />
+              </ToggleButton>
+            </ToolbarGroup>
+            <ToolbarSeparator />
+            <ToolbarGroup>
+              <ToggleButton label="Heading 2">H2</ToggleButton>
+              <ToggleButton label="Quote">
+                <QuoteIcon />
+              </ToggleButton>
+            </ToolbarGroup>
+          </Toolbar>
+          <Table
+            caption="Transactions"
+            rowKey="id"
+            selectable
+            defaultSort={{ key: 'amount', direction: 'desc' }}
+            columns={[
+              { key: 'merchant', header: 'Merchant', sortable: true },
+              { key: 'category', header: 'Category' },
+              { key: 'amount', header: 'Amount', numeric: true, sortable: true },
+            ]}
+            rows={[
+              { id: '1', merchant: 'Grocery store', category: 'Groceries', amount: 84.12 },
+              { id: '2', merchant: 'Coffee shop', category: 'Coffee', amount: 6.5 },
+              { id: '3', merchant: 'Airline', category: 'Flights', amount: 342 },
+            ]}
+          />
+          <FileDrop accept="application/pdf" multiple onFiles={() => undefined} hint="Statements stay on this computer." />
+          <p className="jr-type-body" style={{ margin: 0, color: 'var(--jr-color-text-muted)' }}>
+            Step through photos with <Kbd keys={['←']} /> <Kbd keys={['→']} />, close with <Kbd keys={['Esc']} />.
+          </p>
         </Section>
 
         <Section label="Settings">

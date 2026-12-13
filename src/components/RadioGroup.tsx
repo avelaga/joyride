@@ -1,5 +1,5 @@
 import * as RadixRadio from '@radix-ui/react-radio-group';
-import { forwardRef, useId, type ComponentPropsWithoutRef, type ReactNode } from 'react';
+import { forwardRef, useId, type ComponentPropsWithoutRef, type ReactElement, type ReactNode } from 'react';
 import { cx } from '../utils';
 
 export interface RadioOption {
@@ -9,6 +9,8 @@ export interface RadioOption {
   hint?: ReactNode;
   /** Can't be chosen. In the segmented variant it's also struck through, like a sold-out size. */
   disabled?: boolean;
+  /** Segmented only: an icon before the label, e.g. `<Grid3Icon />`. */
+  icon?: ReactElement;
 }
 
 export interface RadioGroupProps extends Omit<ComponentPropsWithoutRef<typeof RadixRadio.Root>, 'children'> {
@@ -24,6 +26,13 @@ export interface RadioGroupProps extends Omit<ComponentPropsWithoutRef<typeof Ra
    *   sizes (S, M, L).
    */
   variant?: 'list' | 'segmented';
+  /**
+   * Segmented only: show only each option's `icon`. Its `label` (which must be a string)
+   * becomes the accessible name and a tooltip-style title. For a density or view switch.
+   */
+  iconOnly?: boolean;
+  /** Segmented only: `small` for toolbars. */
+  size?: 'small' | 'default';
 }
 
 /**
@@ -35,7 +44,7 @@ export interface RadioGroupProps extends Omit<ComponentPropsWithoutRef<typeof Ra
  *   options={[{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'xl', label: 'XL', disabled: true }]} />
  */
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
-  { label, hint, options, variant = 'list', className, ...rest },
+  { label, hint, options, variant = 'list', iconOnly = false, size = 'default', className, ...rest },
   ref,
 ) {
   const id = useId();
@@ -44,7 +53,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
   const segmented = variant === 'segmented';
 
   return (
-    <div className={cx('jr-field', className)}>
+    <div className={cx('jr-field', rest.disabled && 'jr-field--disabled', className)}>
       <span id={labelId} className="jr-label">
         {label}
       </span>
@@ -54,14 +63,25 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
         ref={ref}
         aria-labelledby={labelId}
         aria-describedby={hint ? hintId : undefined}
-        className={segmented ? 'jr-segmented' : 'jr-radio-list'}
+        className={segmented ? cx('jr-segmented', size === 'small' && 'jr-segmented--small') : 'jr-radio-list'}
       >
         {options.map((option) => {
           const optionId = `${id}-${option.value}`;
           if (segmented) {
             return (
-              <RadixRadio.Item key={option.value} value={option.value} disabled={option.disabled} className="jr-segment">
-                {option.label}
+              <RadixRadio.Item
+                key={option.value}
+                value={option.value}
+                disabled={option.disabled}
+                className={cx('jr-segment', iconOnly && 'jr-segment--icon')}
+                {...(iconOnly && typeof option.label === 'string' ? { 'aria-label': option.label, title: option.label } : {})}
+              >
+                {option.icon && (
+                  <span className="jr-segment-icon" aria-hidden="true">
+                    {option.icon}
+                  </span>
+                )}
+                {!iconOnly && option.label}
               </RadixRadio.Item>
             );
           }

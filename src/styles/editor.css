@@ -1,0 +1,88 @@
+/* Joyride RichTextEditor (joyride/editor). The text inside is styled by .jr-prose. */
+
+.jr-editor-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+}
+/* The mode switch's own label is for screen readers; the field label already says what this is */
+.jr-editor-mode > .jr-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* One box, drawn with the dotted line: toolbar on top, the writing below */
+.jr-editor-box {
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-control);
+  background: var(--jr-color-bg);
+  transition: border-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-editor-box:hover { border-color: var(--jr-color-text); }
+.jr-editor-box:focus-within {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+.jr-editor--disabled .jr-editor-box { opacity: var(--jr-opacity-disabled); }
+
+.jr-editor-toolbar {
+  padding: 6px;
+  border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+}
+
+.jr-editor-content { position: relative; }
+.jr-editor-surface {
+  min-height: var(--jr-editor-min-height, 360px);
+  padding: 20px 22px;
+  outline: none;
+}
+.jr-editor-placeholder {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  color: var(--jr-color-text-muted);
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: var(--jr-weight-body);
+  line-height: 1.65;
+  pointer-events: none;
+}
+/* A selected image is outlined like a focused control */
+.jr-editor-surface img.ProseMirror-selectednode {
+  outline: var(--jr-line-width) var(--jr-line-style) var(--jr-color-text);
+  outline-offset: 3px;
+}
+
+/* HTML mode: the raw markup in monospace, filling the same box */
+.jr-editor-html {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--jr-editor-min-height, 360px);
+  margin: 0;
+  padding: 20px 22px;
+  border: 0;
+  background: transparent;
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-mono);
+  font-size: 13px;
+  line-height: 1.6;
+  resize: vertical;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .jr-editor-surface,
+  .jr-editor-html { padding: 16px; }
+  .jr-editor-placeholder { top: 16px; left: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-editor-box { transition: none; }
+}

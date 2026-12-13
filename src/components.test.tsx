@@ -234,7 +234,9 @@ describe('tokens', () => {
     expect(values.color.focus).toBe('#f2f2f2');
     expect(values.color.bg).toBe('#0e0e0e');
     expect(values.color.accent.on).toBe('#0e0e0e');
-    expect(values.color.status.danger).toBe('#f2f2f2');
+    expect(values.color.status.danger.default).toBe('#f2f2f2');
+    expect(values.color.delta.positive).toBe('#f2f2f2');
+    expect(values.radius.control).toBe('0');
     expect(breakpoints.phone).toBe('600px');
     expect(themes[0]).toEqual({ id: 'halftone', modes: ['dark', 'light'] });
   });

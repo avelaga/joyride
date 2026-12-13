@@ -31,6 +31,31 @@
   width: 100%;
   overflow: hidden;
 }
+/* Without a ratio, the frame takes the photo's own size */
+.jr-image-frame--natural { display: inline-block; width: auto; max-width: 100%; vertical-align: top; }
+.jr-image-frame > .jr-image { position: relative; }
+/* The low-res copy fills the frame underneath; the full photo fades in over it */
+.jr-image-low {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Corner glyphs over the photo, on a solid patch of the page colour: legible on any photo
+   without a shadow (the system has none) */
+.jr-image-overlay {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--jr-color-bg);
+  border-radius: var(--jr-radius-chip);
+  color: var(--jr-color-text);
+  pointer-events: none;
+}
 .jr-image--cover {
   position: absolute;
   inset: 0;
@@ -119,7 +144,7 @@
   color: var(--jr-color-text-muted);
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.6;
 }
 
@@ -130,23 +155,37 @@
   padding: 2px 6px;
   border: var(--jr-line-width) var(--jr-line-style) currentColor;
   font-family: var(--jr-font-body);
-  font-size: 11px;
-  font-weight: 400;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
   line-height: 1.55;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--jr-color-text-muted);
 }
-.jr-badge--success { color: var(--jr-color-status-success); }
-.jr-badge--warning { color: var(--jr-color-status-warning); }
-.jr-badge--danger { color: var(--jr-color-status-danger); }
-.jr-badge--info { color: var(--jr-color-status-info); }
+.jr-badge--success { color: var(--jr-color-status-success); border-color: var(--jr-color-status-success-line); }
+.jr-badge--warning { color: var(--jr-color-status-warning); border-color: var(--jr-color-status-warning-line); }
+.jr-badge--danger { color: var(--jr-color-status-danger); border-color: var(--jr-color-status-danger-line); }
+.jr-badge--info { color: var(--jr-color-status-info); border-color: var(--jr-color-status-info-line); }
+/* Solid: filled in the tone's own colour, the label in the page colour */
 .jr-badge--solid {
   border-style: solid;
   border-color: var(--jr-color-text);
   background: var(--jr-color-text);
   color: var(--jr-color-bg);
+}
+.jr-badge--solid.jr-badge--success { background: var(--jr-color-status-success); border-color: var(--jr-color-status-success); }
+.jr-badge--solid.jr-badge--warning { background: var(--jr-color-status-warning); border-color: var(--jr-color-status-warning); }
+.jr-badge--solid.jr-badge--danger { background: var(--jr-color-status-danger); border-color: var(--jr-color-status-danger); }
+.jr-badge--solid.jr-badge--info { background: var(--jr-color-status-info); border-color: var(--jr-color-status-info); }
+/* Count: a number inside a chip or button. Tabular, so it doesn't jitter as it changes. */
+.jr-badge--count {
+  min-width: 1.6em;
+  justify-content: center;
+  padding: 0 4px;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
 }
 
 /* Table */
@@ -159,7 +198,7 @@
   border-collapse: collapse;
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
   color: var(--jr-color-text);
 }
@@ -169,7 +208,7 @@
   padding-bottom: 12px;
 }
 .jr-table-cell {
-  padding: 12px 16px 12px 0;
+  padding: var(--jr-space-cell-y) var(--jr-space-cell-x) var(--jr-space-cell-y) 0;
   text-align: left;
   vertical-align: top;
   font-weight: inherit;
@@ -182,8 +221,8 @@
 .jr-table-head {
   padding-top: 0;
   border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text-muted);
@@ -195,6 +234,156 @@
 .jr-table-rowhead { font-weight: inherit; }
 .jr-table-foot > * {
   border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+}
+
+/* Sortable headings: the heading is a button; the arrow shows on hover, and stays on the
+   sorted column */
+.jr-table-sort {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-table-sort:hover,
+.jr-table-sort.is-active { color: var(--jr-color-text); }
+.jr-table-cell--numeric .jr-table-sort { flex-direction: row-reverse; }
+.jr-table-sort-icon { display: inline-flex; opacity: 0; }
+.jr-table-sort:hover .jr-table-sort-icon { opacity: 0.5; }
+.jr-table-sort.is-active .jr-table-sort-icon { opacity: 1; }
+
+/* Selection column: a checkbox per row, select-all in the header */
+.jr-table-select {
+  width: 16px;
+  padding-left: 0;
+  padding-right: var(--jr-space-cell-x);
+}
+.jr-table-select .jr-choice { gap: 0; }
+.jr-table-row.is-selected > * { background: var(--jr-color-wash); }
+
+/* The first cell: an optional disclosure, then the content, indented by depth */
+.jr-table-first {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding-left: calc(var(--jr-table-depth, 0) * 22px);
+}
+.jr-table-disclosure {
+  all: unset;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.25em;
+  border-radius: var(--jr-radius-control);
+  color: var(--jr-color-text-muted);
+  cursor: pointer;
+  transition: color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-table-disclosure:hover { color: var(--jr-color-text); }
+.jr-table-disclosure-space { display: inline-block; flex: none; width: 16px; }
+.jr-table-row--child { color: var(--jr-color-text-body); }
+
+/* Row states */
+.jr-table-row--dimmed > * { color: var(--jr-color-text-muted); }
+.jr-table-row--clickable { cursor: pointer; }
+.jr-table-row--clickable:hover > * { background: var(--jr-color-wash); }
+
+/* Row actions: at the end, kept on one line */
+.jr-table-actions {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Cell helpers: a muted second line, and one-line truncation */
+.jr-cell-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
+  color: var(--jr-color-text-muted);
+}
+.jr-cell-truncate {
+  display: block;
+  max-width: var(--jr-cell-max, 32ch);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Sticky first column, for wide tables that scroll sideways. A selected row's sticky cell
+   lays the wash over the page colour, so nothing shows through. */
+.jr-table-cell--sticky,
+.jr-table-scroll--sticky .jr-table-select {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--jr-color-bg);
+}
+.jr-table-scroll--sticky.jr-table-scroll--selectable .jr-table-cell--sticky { left: calc(16px + var(--jr-space-cell-x)); }
+.jr-table-row.is-selected > :is(.jr-table-cell--sticky, .jr-table-select) {
+  background: linear-gradient(var(--jr-color-wash), var(--jr-color-wash)) var(--jr-color-bg);
+}
+
+.jr-table-sort:focus-visible,
+.jr-table-disclosure:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+
+/* Stack on phones: each row becomes a block, each cell a "label  value" line */
+@media (max-width: 600px) {
+  .jr-table--stack,
+  .jr-table--stack tbody,
+  .jr-table--stack tfoot,
+  .jr-table--stack tr,
+  .jr-table--stack th,
+  .jr-table--stack td { display: block; }
+  .jr-table--stack colgroup { display: none; }
+  .jr-table--stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .jr-table--stack .jr-table-row { padding-block: var(--jr-space-cell-y); }
+  .jr-table--stack .jr-table-row + .jr-table-row > * { border-top: 0; }
+  .jr-table--stack .jr-table-row + .jr-table-row,
+  .jr-table--stack .jr-table-foot {
+    border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+  }
+  .jr-table--stack .jr-table-cell {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 2px 0;
+    border: 0;
+    text-align: right;
+  }
+  .jr-table--stack .jr-table-cell[data-label]::before {
+    content: attr(data-label);
+    font-size: var(--jr-control-font-small);
+    font-weight: var(--jr-weight-ui);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--jr-color-text-muted);
+    text-align: left;
+  }
+  .jr-table--stack .jr-table-rowhead { text-align: left; }
+  .jr-table--stack .jr-table-rowhead::before,
+  .jr-table--stack .jr-table-select::before,
+  .jr-table--stack .jr-table-actions::before { content: none !important; }
+  .jr-table--stack .jr-table-actions { justify-content: flex-start; width: auto; padding-top: 8px; }
+  .jr-table--stack .jr-table-cell--sticky,
+  .jr-table--stack .jr-table-select { position: static; }
 }
 
 /* Spinner: three squares lighting up in turn, a step every duration.fade */
@@ -241,7 +430,7 @@
   clip: auto;
   font-family: var(--jr-font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text-muted);
@@ -261,7 +450,7 @@
 .jr-progress-value {
   font-family: var(--jr-font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
   color: var(--jr-color-text-muted);
@@ -306,7 +495,7 @@
 .jr-skeleton-label {
   font-family: var(--jr-font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text-faint);
@@ -332,11 +521,19 @@
   max-width: 620px;
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.6;
   color: var(--jr-color-text-muted);
 }
 .jr-empty-action { margin-top: 12px; }
+/* Inline: one muted sentence, with an optional action beside it */
+.jr-empty--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.jr-empty--inline .jr-empty-action { margin-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .jr-image--fade { opacity: 1; transition: none; }
@@ -353,9 +550,16 @@
     clip: auto;
     font-family: var(--jr-font-body);
     font-size: 12px;
-    font-weight: 400;
+    font-weight: var(--jr-weight-ui);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--jr-color-text-muted);
   }
 }
+
+/* Corner roles. Halftone squares everything (all 0); a theme can round them. */
+.jr-card,
+.jr-skeleton,
+.jr-empty--outlined { border-radius: var(--jr-radius-panel); }
+.jr-badge { border-radius: var(--jr-radius-chip); }
+.jr-progress-track { border-radius: var(--jr-radius-control); }

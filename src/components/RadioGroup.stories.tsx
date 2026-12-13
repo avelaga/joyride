@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { RadioGroup } from './RadioGroup';
+import { Grid2Icon, Grid3Icon, Grid4Icon } from './Icon';
 
 const meta = {
   title: 'Components/RadioGroup',
@@ -35,5 +36,36 @@ export const Segmented: Story = {
       { value: 'xl', label: 'XL', disabled: true },
     ],
     hint: 'XL is sold out.',
+  },
+};
+
+/** Icons only, named by their labels: a density switch. */
+export const IconOnly: Story = {
+  args: {
+    label: 'Tile size',
+    variant: 'segmented',
+    iconOnly: true,
+    size: 'small',
+    defaultValue: '3',
+    options: [
+      { value: '2', label: 'Large tiles', icon: <Grid2Icon /> },
+      { value: '3', label: 'Medium tiles', icon: <Grid3Icon /> },
+      { value: '4', label: 'Small tiles', icon: <Grid4Icon /> },
+    ],
+  },
+};
+
+/** A whole group locked, once a choice can't change: the editor mode after a post exists. Dimmed, not struck through: nothing is sold out. */
+export const Locked: Story = {
+  args: {
+    label: 'Editor',
+    variant: 'segmented',
+    disabled: true,
+    defaultValue: 'rich',
+    hint: 'Set when the post was created.',
+    options: [
+      { value: 'rich', label: 'Rich text' },
+      { value: 'html', label: 'HTML' },
+    ],
   },
 };

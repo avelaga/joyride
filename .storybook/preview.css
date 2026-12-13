@@ -28,7 +28,7 @@ body.sb-show-main {
   background-size: 16px 16px;
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -37,5 +37,19 @@ body.sb-show-main {
   background: var(--jr-color-bg);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
+  font-weight: var(--jr-weight-body);
+}
+
+/* Pebble's theme names its face "Nimbus Sans", at real weights */
+@font-face {
+  font-family: 'Nimbus Sans';
+  src: url('/fonts/NimbusSanL-Reg.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nimbus Sans';
+  src: url('/fonts/NimbusSanL-Bol.woff2') format('woff2');
   font-weight: 700;
+  font-display: swap;
 }

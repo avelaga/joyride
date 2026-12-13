@@ -1,4 +1,4 @@
-import { forwardRef, useCallback, useEffect, useRef, useState, version, type ImgHTMLAttributes, type SyntheticEvent } from 'react';
+import { forwardRef, useCallback, useEffect, useRef, useState, version, type ImgHTMLAttributes, type ReactNode, type SyntheticEvent } from 'react';
 import { cx } from '../utils';
 
 export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'loading'> {
@@ -13,6 +13,18 @@ export interface ImageProps extends Omit<ImgHTMLAttributes<HTMLImageElement>, 'l
   ratio?: string | number;
   /** With `ratio`: which part stays in frame, as a CSS `object-position` (`"50% 20%"`). */
   focus?: string;
+  /**
+   * A CSS colour shown in the frame until the photo arrives, usually the photo's dominant
+   * colour: the page holds the photo's place and mood instead of a blank.
+   */
+  placeholder?: string;
+  /**
+   * A small, already-loaded copy (the grid thumbnail) shown at once underneath; the full
+   * photo fades in over it. For opening a photo from a grid without a blank moment.
+   */
+  lowSrc?: string;
+  /** Glyphs in the top-right corner, over the photo: `<StarFilledIcon />`, `<LockIcon />`. Give them labels. */
+  overlay?: ReactNode;
 }
 
 // React 19 knows fetchPriority; React 18 passes the attribute through only in lowercase
@@ -29,7 +41,7 @@ const fetchPriorityProp = (value: 'high') =>
  *   sizes="(max-width: 600px) 100vw, 66vw" alt="A Testarossa under a parking garage light" ratio="3 / 2" />
  */
 export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
-  { priority = false, ratio, focus, className, style, onLoad, alt, ...rest },
+  { priority = false, ratio, focus, placeholder, lowSrc, overlay, className, style, onLoad, alt, ...rest },
   ref,
 ) {
   const [loaded, setLoaded] = useState(false);
@@ -69,10 +81,25 @@ export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image(
     />
   );
 
-  if (ratio == null) return img;
+  const framed = ratio != null || placeholder != null || lowSrc != null || overlay != null;
+  if (!framed) return img;
   return (
-    <span className="jr-image-frame" style={{ aspectRatio: String(ratio) }}>
+    <span
+      className={cx('jr-image-frame', ratio == null && 'jr-image-frame--natural')}
+      style={{ aspectRatio: ratio != null ? String(ratio) : undefined, background: placeholder }}
+    >
+      {lowSrc && (
+        <img
+          src={lowSrc}
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="jr-image-low"
+          style={focus ? { objectPosition: focus } : undefined}
+        />
+      )}
       {img}
+      {overlay != null && <span className="jr-image-overlay">{overlay}</span>}
     </span>
   );
 });

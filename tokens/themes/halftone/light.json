@@ -2,46 +2,240 @@
   "$description": "Halftone, light mode. Taken from abhi.work V2, which was a white site: black dots, gray links that darken on hover. Every role means what it means in dark mode, inverted. Contrast ratios are against color.bg.",
   "color": {
     "$type": "color",
-    "bg": { "$value": "#ffffff", "$description": "The page. V2's white." },
-    "surface": { "$value": "#f4f4f4", "$description": "A raised light fill, used sparingly. Separate things with the line, not with shade." },
+    "bg": {
+      "$value": "#ffffff",
+      "$description": "The page. V2's white."
+    },
+    "surface": {
+      "$value": "#f4f4f4",
+      "$description": "A raised light fill, used sparingly. Separate things with the line, not with shade."
+    },
     "text": {
-      "default": { "$value": "#0e0e0e", "$description": "Headlines, titles, values, the current page. Halftone dark's page colour. 19.3:1." },
-      "body": { "$value": "rgba(14, 14, 14, 0.85)", "$description": "Running paragraphs. 12.8:1." },
-      "muted": { "$value": "rgba(14, 14, 14, 0.62)", "$description": "Labels, meta lines, descriptions, links at rest. 5.4:1." },
-      "faint": { "$value": "rgba(14, 14, 14, 0.4)", "$description": "Separators and the small footer line only. 2.6:1: never for anything a reader must read." },
-      "dim": { "$value": "rgba(14, 14, 14, 0.38)", "$description": "Titles of cards stacked behind the front one. 2.5:1: it marks 'not now'." }
+      "default": {
+        "$value": "#0e0e0e",
+        "$description": "Headlines, titles, values, the current page. Halftone dark's page colour. 19.3:1."
+      },
+      "body": {
+        "$value": "rgba(14, 14, 14, 0.85)",
+        "$description": "Running paragraphs. 12.8:1."
+      },
+      "muted": {
+        "$value": "rgba(14, 14, 14, 0.62)",
+        "$description": "Labels, meta lines, descriptions, links at rest. 5.4:1."
+      },
+      "faint": {
+        "$value": "rgba(14, 14, 14, 0.4)",
+        "$description": "Separators and the small footer line only. 2.6:1: never for anything a reader must read."
+      },
+      "dim": {
+        "$value": "rgba(14, 14, 14, 0.38)",
+        "$description": "Titles of cards stacked behind the front one. 2.5:1: it marks 'not now'."
+      }
     },
     "line": {
-      "default": { "$value": "rgba(0, 0, 0, 0.55)", "$description": "THE line: every dotted outline and rule. 4.7:1." },
-      "soft": { "$value": "rgba(0, 0, 0, 0.3)", "$description": "Rules between rows inside an already outlined box. 2.1:1: it divides, it doesn't outline." },
-      "faint": { "$value": "rgba(0, 0, 0, 0.12)", "$description": "Placeholder frames only." }
+      "default": {
+        "$value": "rgba(0, 0, 0, 0.55)",
+        "$description": "THE line: every dotted outline and rule. 4.7:1."
+      },
+      "soft": {
+        "$value": "rgba(0, 0, 0, 0.3)",
+        "$description": "Rules between rows inside an already outlined box. 2.1:1: it divides, it doesn't outline."
+      },
+      "faint": {
+        "$value": "rgba(0, 0, 0, 0.12)",
+        "$description": "Placeholder frames only."
+      }
     },
-    "underline": { "$value": "rgba(0, 0, 0, 0.35)", "$description": "A link's underline at rest. It darkens to text.default on hover." },
-    "wash": { "$value": "rgba(0, 0, 0, 0.06)", "$description": "Hover and pressed fill of a secondary button or an option." },
-    "pressed": { "$value": "{color.text.muted}", "$description": "Label of a secondary button while pressed." },
-    "grid-dot": { "$value": "rgba(0, 0, 0, 0.196)", "$description": "The dot grid. V2's exact value." },
+    "underline": {
+      "$value": "rgba(0, 0, 0, 0.35)",
+      "$description": "A link's underline at rest. It darkens to text.default on hover."
+    },
+    "wash": {
+      "$value": "rgba(0, 0, 0, 0.06)",
+      "$description": "Hover and pressed fill of a secondary button or an option."
+    },
+    "pressed": {
+      "$value": "{color.text.muted}",
+      "$description": "Label of a secondary button while pressed."
+    },
+    "grid-dot": {
+      "$value": "rgba(0, 0, 0, 0.196)",
+      "$description": "The dot grid. V2's exact value."
+    },
     "primary": {
-      "default": { "$value": "#161616", "$description": "Fill of the one primary button: the solid dark block among dotted outlines." },
-      "hover": { "$value": "#000000", "$description": "Primary fill on hover." },
-      "border": { "$value": "#6b6b6b", "$description": "The primary button's dotted outline. 5.3:1." },
-      "on": { "$value": "#ffffff", "$description": "Label on primary. 18.1:1." },
-      "on-pressed": { "$value": "#8a8a8a", "$description": "Label while pressed. 5.2:1 on primary." }
+      "default": {
+        "$value": "#161616",
+        "$description": "Fill of the one primary button: the solid dark block among dotted outlines."
+      },
+      "hover": {
+        "$value": "#000000",
+        "$description": "Primary fill on hover."
+      },
+      "border": {
+        "$value": "#6b6b6b",
+        "$description": "The primary button's dotted outline. 5.3:1."
+      },
+      "on": {
+        "$value": "#ffffff",
+        "$description": "Label on primary. 18.1:1."
+      },
+      "on-pressed": {
+        "$value": "#8a8a8a",
+        "$description": "Label while pressed. 5.2:1 on primary."
+      }
     },
     "pending": {
-      "default": { "$value": "rgb(230, 44, 208)", "$description": "V2's 'sending' pink, unchanged: it was born on a white page." },
-      "on": { "$value": "#ffffff", "$description": "Label on pending. 3.7:1: pair it with the large button." }
+      "default": {
+        "$value": "rgb(230, 44, 208)",
+        "$description": "V2's 'sending' pink, unchanged: it was born on a white page."
+      },
+      "on": {
+        "$value": "#ffffff",
+        "$description": "Label on pending. 3.7:1: pair it with the large button."
+      }
     },
-    "focus": { "$value": "{color.text.default}", "$description": "Keyboard focus ring, 1px solid. 19.3:1." },
+    "focus": {
+      "$value": "{color.text.default}",
+      "$description": "Keyboard focus ring, 1px solid. 19.3:1."
+    },
     "accent": {
-      "default": { "$value": "{color.text.default}", "$description": "The brand colour role. Halftone has no accent, so it is the text colour." },
-      "on": { "$value": "{color.bg}", "$description": "Content on an accent fill." }
+      "default": {
+        "$value": "{color.text.default}",
+        "$description": "The brand colour role. Halftone has no accent, so it is the text colour."
+      },
+      "on": {
+        "$value": "{color.bg}",
+        "$description": "Content on an accent fill."
+      }
     },
     "status": {
-      "$description": "Grayscale, as in dark mode: told apart by word and icon, never by colour alone.",
-      "success": { "$value": "{color.text.default}", "$description": "Something worked." },
-      "warning": { "$value": "{color.text.default}", "$description": "Something needs attention but nothing failed." },
-      "danger": { "$value": "{color.text.default}", "$description": "Something failed or is destructive." },
-      "info": { "$value": "{color.text.default}", "$description": "Neutral news." }
+      "$description": "Grayscale, as in dark mode: told apart by word and icon, never by colour alone. Each role has a text colour (default), a fill for tinted backgrounds (banners, cells) and a line for outlines.",
+      "success": {
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that worked."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "warning": {
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that needs attention."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "danger": {
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that failed or is destructive."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "info": {
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for neutral news."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
+      }
+    },
+    "delta": {
+      "$description": "Good and bad change, decoupled from up and down: in spending, up is bad. Pair with the direction arrow and a sign, never colour alone.",
+      "positive": {
+        "$value": "{color.status.success}",
+        "$description": "A change for the better."
+      },
+      "negative": {
+        "$value": "{color.status.danger}",
+        "$description": "A change for the worse."
+      },
+      "neutral": {
+        "$value": "{color.text.muted}",
+        "$description": "No meaningful change (within the threshold)."
+      }
+    },
+    "viz": {
+      "$description": "Chart colours. Halftone stays grayscale: eight steps of gray, so series of more than three or four need a second channel (pattern, dash, direct labels) to be told apart. A theme may give these hues; assign them by rank so every chart in a product agrees.",
+      "1": {
+        "$value": "#0e0e0e",
+        "$description": "Series 1."
+      },
+      "2": {
+        "$value": "#3d3d3d",
+        "$description": "Series 2."
+      },
+      "3": {
+        "$value": "#666666",
+        "$description": "Series 3."
+      },
+      "4": {
+        "$value": "#8a8a8a",
+        "$description": "Series 4."
+      },
+      "5": {
+        "$value": "#a8a8a8",
+        "$description": "Series 5."
+      },
+      "6": {
+        "$value": "#262626",
+        "$description": "Series 6."
+      },
+      "7": {
+        "$value": "#555555",
+        "$description": "Series 7."
+      },
+      "8": {
+        "$value": "#7a7a7a",
+        "$description": "Series 8."
+      },
+      "other": {
+        "$value": "{color.text.faint}",
+        "$description": "The 'Other' bucket and incomplete or faded data."
+      },
+      "grid": {
+        "$value": "{color.line.faint}",
+        "$description": "Gridlines."
+      },
+      "axis": {
+        "$value": "{color.text.muted}",
+        "$description": "Axis labels and ticks."
+      },
+      "reference": {
+        "$value": "{color.line.default}",
+        "$description": "Reference lines (an average, a target). Draw them dashed."
+      },
+      "cursor": {
+        "$value": "{color.wash}",
+        "$description": "The hover band behind a hovered bar or point."
+      }
     }
   }
 }

@@ -38,3 +38,25 @@ export const Tones: Story = {
 
 /** Inverted, for the one badge that must stand out. */
 export const Solid: Story = { args: { variant: 'solid', children: 'New drop' } };
+
+/** A number inside a chip or button. Tabular, so it doesn't jitter as it changes. */
+export const Count: Story = {
+  render: () => (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+      Filters <Badge variant="count">{3}</Badge>
+    </span>
+  ),
+};
+
+/** Solid badges fill in their tone's colour. In Halftone every tone is the text colour; a theme gives them hues. */
+export const SolidTones: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <Badge variant="solid">Neutral</Badge>
+      <Badge variant="solid" tone="success">Published</Badge>
+      <Badge variant="solid" tone="warning">Private</Badge>
+      <Badge variant="solid" tone="danger">Failed</Badge>
+      <Badge variant="solid" tone="info">Draft</Badge>
+    </div>
+  ),
+};

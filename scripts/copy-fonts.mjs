@@ -12,6 +12,7 @@ const to = join(root, '.storybook/public/fonts');
 const files = [
   'NimbusSanL-BolIta.woff2',
   'NimbusSanL-Bol.woff2',
+  'NimbusSanL-Reg.woff2',
   'Berthold-Akzidenz-Grotesk-BE-Li.woff2',
   'Basteleur-Moonlight.woff2',
 ];

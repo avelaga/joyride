@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
 import { Dialog, DialogClose } from './Dialog';
 import { TextField } from './TextField';
+import { placeholderImage } from '../stories/placeholderImage';
 
 const meta: Meta<typeof Dialog> = {
   title: 'Components/Dialog',
@@ -84,4 +85,13 @@ export const Wide: Story = {
       </div>
     ),
   },
+};
+
+/** No panel: a photo on its own over an opaque veil, for a lightbox. Click the veil, press Escape or use the close button. */
+export const Bare: Story = {
+  render: () => (
+    <Dialog variant="bare" trigger={<Button>Open photo</Button>} title="Roll 12, frame 4">
+      <img src={placeholderImage(7, 1500, 1000)} alt="" style={{ display: 'block', maxWidth: '90vw', maxHeight: '85vh' }} />
+    </Dialog>
+  ),
 };

@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/blocks';
+
+<Meta title="Foundations/Themes" />
+
+# Themes, modes and density
+
+Joyride is one set of components and token names. A **theme** gives them a project's look; a **mode** is dark or light within a theme; **density** tightens a dense tool. All three are attributes, so they work on `<html>` or on any element inside it. Try them in the toolbar above.
+
+```html
+<html data-jr-theme="spool" data-jr-mode="auto" data-jr-density="compact">
+```
+
+| Theme | Project | Look |
+|---|---|---|
+| **Halftone** (default) | abhi.work | Near-black or V2's white, grayscale, one dotted line, square corners, faux-bold Akzidenz. |
+| **Spool** | film archive | Warm paper and ink, solid hairlines, pill chips, one safelight accent. |
+| **Pebble** | headless CMS | Nimbus Sans, the dotted line, 4–6px corners, colours that mean things. |
+| **Dime** | spending analyser | Quiet neutrals, rounded cards, a blue accent, a seven-colour chart palette. |
+
+## What a theme can change
+
+A theme is a folder in `tokens/themes/<name>/`:
+
+- `dark.json` and `light.json`: every colour role (page, text steps, line, accent, primary, status with fill and line, delta, the chart palette). Define every role: one left out shows Halftone's value instead.
+- `theme.json`: what the theme owns in both modes. Usually **font** families, **weight** by role (Halftone's body is 700 because its only face is Light; Pebble's is 400), **radius** by role (`control`, `chip`, `panel`), and **line style** (dotted or solid). It may override any base token, like a faster `duration.fade` for a tool.
+
+Components never name a colour, a radius or a weight: only roles. That's why one Button can be Halftone's dotted square, Spool's pill-cornered hairline, or Pebble's rounded blue.
+
+## Rules every theme keeps
+
+- **Text meets 4.5:1** on the grounds its role names; outlines that mark a control meet 3:1. Where a project's own value misses, keep it exact and say so in its note rather than quietly re-tinting someone's palette.
+- **Status is never colour alone.** A Banner, Badge or Toast always carries its word and, where it has one, its icon. A theme's green and red are a second channel, not the message.
+- **The chart palette is assigned by rank**, so the biggest category is the same colour on every chart in a product.
+
+## Modes
+
+`data-jr-mode="dark" | "light" | "auto"`. `auto` follows the operating system. To avoid a flash of the wrong mode on load, put the `modeScript` export in a `<script>` in `<head>`; `useMode()` and `ThemeToggle` change it at runtime and remember the choice.
+
+## Density
+
+`data-jr-density="compact"` tightens control padding, text size inside controls, table cells and chips. Running text keeps its size. Use it for tools full of rows and controls (Dime's transactions, Pebble's post list), not for pages people read.

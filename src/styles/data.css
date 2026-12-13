@@ -1,0 +1,238 @@
+/* Joyride data components: Stat, Delta, Meter, Legend and Swatch, date fields, PeriodStepper,
+   and the chart tooltip. Every number is in tabular figures, so columns line up and values
+   don't jitter as they change. */
+
+/* Delta: arrow + size of change, in the delta role's colour */
+.jr-delta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--jr-font-body);
+  font-size: 13px;
+  font-weight: var(--jr-weight-ui);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.jr-delta-visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.jr-delta--positive { color: var(--jr-color-delta-positive); }
+.jr-delta--negative { color: var(--jr-color-delta-negative); }
+.jr-delta--neutral { color: var(--jr-color-delta-neutral); }
+
+/* Stat: label, the number, its change, a line of context */
+.jr-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: var(--jr-space-panel-y) var(--jr-space-panel-x);
+  background: var(--jr-color-bg);
+  color: var(--jr-color-text);
+}
+.jr-stat--outlined {
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-panel);
+}
+.jr-stat-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+.jr-stat-value {
+  font-family: var(--jr-font-body);
+  font-size: 28px;
+  font-weight: var(--jr-weight-body);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.jr-stat-sub {
+  font-family: var(--jr-font-body);
+  font-size: 13px;
+  font-weight: var(--jr-weight-ui);
+  color: var(--jr-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.jr-stat-progress { margin-top: 6px; }
+.jr-stat-group {
+  display: grid;
+  gap: 16px;
+}
+[data-jr-density='compact'] .jr-stat-value { font-size: 22px; }
+
+/* Meter: a short solid bar on a faint track, for table cells */
+.jr-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.jr-meter-track {
+  flex: 1;
+  min-width: 48px;
+  height: 6px;
+  background: var(--jr-color-line-faint);
+  border-radius: var(--jr-radius-chip);
+  overflow: hidden;
+}
+.jr-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+.jr-meter-text {
+  flex: none;
+  font-family: var(--jr-font-body);
+  font-size: 13px;
+  font-weight: var(--jr-weight-ui);
+  font-variant-numeric: tabular-nums;
+  color: var(--jr-color-text-muted);
+}
+
+/* Swatch and Legend */
+.jr-swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--jr-radius-chip);
+  vertical-align: middle;
+}
+.jr-swatch svg { display: block; }
+.jr-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: var(--jr-weight-ui);
+  color: var(--jr-color-text-muted);
+}
+.jr-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.jr-legend-value {
+  color: var(--jr-color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Date fields: the native picker in TextField's look, with a calendar mark */
+.jr-date {
+  position: relative;
+}
+.jr-date-input {
+  padding-right: calc(var(--jr-space-field-x) + 24px);
+  font-variant-numeric: tabular-nums;
+  color-scheme: inherit;
+}
+/* The browser's own picker button stays clickable over the whole icon area, but invisible:
+   the system's calendar icon replaces it. */
+.jr-date-input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: calc(var(--jr-space-field-x) + 24px);
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.jr-date-icon {
+  position: absolute;
+  right: var(--jr-space-field-x);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--jr-color-text-muted);
+  pointer-events: none;
+}
+.jr-date-range {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+}
+/* Inside a range, the pair's own label names the group; each field's label is the smaller "From" / "Until" */
+.jr-date-range .jr-label { color: var(--jr-color-text-faint); }
+
+/* PeriodStepper: ‹ current › */
+.jr-period {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 4px;
+}
+.jr-period-current {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 8px;
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font);
+  font-weight: var(--jr-weight-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+/* A Select in the middle drops its own label and spacing */
+.jr-period-current .jr-field { gap: 0; }
+.jr-period-current .jr-field > .jr-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Chart tooltip: a panel, like every overlay */
+.jr-chart-tooltip {
+  min-width: 160px;
+  padding: 10px 12px;
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-panel);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: 13px;
+  font-weight: var(--jr-weight-ui);
+}
+.jr-chart-tooltip-title {
+  margin: 0 0 6px;
+  font-family: var(--jr-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+}
+.jr-chart-tooltip-rows {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-chart-tooltip-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+.jr-chart-tooltip-value {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.jr-chart-tooltip-total {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+  font-weight: var(--jr-weight-body);
+}
+.jr-chart {
+  width: 100%;
+  font-family: var(--jr-font-body);
+}
+/* Recharts draws a focus box around a clicked chart; the system's focus is the solid ring */
+.jr-chart .recharts-wrapper:focus,
+.jr-chart .recharts-surface:focus { outline: none; }
+.jr-chart .recharts-wrapper:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}

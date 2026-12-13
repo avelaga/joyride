@@ -14,8 +14,8 @@
   position: relative;
   padding: 12px 0;
   font-family: var(--jr-font-body);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--jr-control-font);
+  font-weight: var(--jr-weight-ui);
   line-height: 1.55;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -57,7 +57,7 @@
 .jr-accordion-title {
   font-family: var(--jr-font-display);
   font-size: clamp(20px, 2.4vw, 30px);
-  font-weight: 400;
+  font-weight: var(--jr-weight-display);
   line-height: 1.05;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -77,7 +77,7 @@
   padding-bottom: 24px;
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.65;
   color: var(--jr-color-text-body);
 }
@@ -100,7 +100,7 @@
   list-style: none;
   font-family: var(--jr-font-body);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   line-height: 1.55;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -141,8 +141,8 @@
   border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.1em;
   font-variant-numeric: tabular-nums;
   text-decoration: none;
@@ -164,7 +164,7 @@
   text-align: center;
   color: var(--jr-color-text-faint);
   font-family: var(--jr-font-body);
-  font-size: 12px;
+  font-size: var(--jr-control-font-small);
 }
 
 /* Keyboard focus: the one solid line */
@@ -197,3 +197,18 @@
   .jr-page { transition: none; }
   .jr-accordion-content[data-state] { animation: none; }
 }
+
+/* Compact pagination: Previous, "Page 3 of 12", Next */
+.jr-pagination-status {
+  padding-inline: 12px;
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+  white-space: nowrap;
+}
+
+/* Corner roles. Halftone squares everything (all 0); a theme can round them. */
+.jr-page { border-radius: var(--jr-radius-control); }

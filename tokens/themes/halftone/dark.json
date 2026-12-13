@@ -109,22 +109,132 @@
       }
     },
     "status": {
-      "$description": "States a component reports. Halftone is grayscale, so all four are the text colour and are told apart by their word and icon, never by colour alone. A theme may give them hues; the words and icons stay either way.",
+      "$description": "States a component reports. Halftone is grayscale, so all four are the text colour and are told apart by their word and icon, never by colour alone. A theme may give them hues; the words and icons stay either way. Each role has a text colour (default), a fill for tinted backgrounds (banners, cells) and a line for outlines.",
       "success": {
-        "$value": "{color.text.default}",
-        "$description": "Something worked: \"message received\"."
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that worked."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
       },
       "warning": {
-        "$value": "{color.text.default}",
-        "$description": "Something needs attention but nothing failed."
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that needs attention."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
       },
       "danger": {
-        "$value": "{color.text.default}",
-        "$description": "Something failed or is destructive. Field errors use this with a solid line."
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for something that failed or is destructive."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
       },
       "info": {
-        "$value": "{color.text.default}",
-        "$description": "Neutral news."
+        "default": {
+          "$value": "{color.text.default}",
+          "$description": "Text and icons for neutral news."
+        },
+        "fill": {
+          "$value": "{color.wash}",
+          "$description": "Tinted background. Halftone tints with the neutral wash; the word carries the meaning."
+        },
+        "line": {
+          "$value": "{color.line.default}",
+          "$description": "Outline of a status surface."
+        }
+      }
+    },
+    "delta": {
+      "$description": "Good and bad change, decoupled from up and down: in spending, up is bad. Pair with the direction arrow and a sign, never colour alone.",
+      "positive": {
+        "$value": "{color.status.success}",
+        "$description": "A change for the better."
+      },
+      "negative": {
+        "$value": "{color.status.danger}",
+        "$description": "A change for the worse."
+      },
+      "neutral": {
+        "$value": "{color.text.muted}",
+        "$description": "No meaningful change (within the threshold)."
+      }
+    },
+    "viz": {
+      "$description": "Chart colours. Halftone stays grayscale: eight steps of gray, so series of more than three or four need a second channel (pattern, dash, direct labels) to be told apart. A theme may give these hues; assign them by rank so every chart in a product agrees.",
+      "1": {
+        "$value": "#f2f2f2",
+        "$description": "Series 1."
+      },
+      "2": {
+        "$value": "#c4c4c4",
+        "$description": "Series 2."
+      },
+      "3": {
+        "$value": "#9a9a9a",
+        "$description": "Series 3."
+      },
+      "4": {
+        "$value": "#767676",
+        "$description": "Series 4."
+      },
+      "5": {
+        "$value": "#5c5c5c",
+        "$description": "Series 5."
+      },
+      "6": {
+        "$value": "#e0e0e0",
+        "$description": "Series 6."
+      },
+      "7": {
+        "$value": "#ababab",
+        "$description": "Series 7."
+      },
+      "8": {
+        "$value": "#868686",
+        "$description": "Series 8."
+      },
+      "other": {
+        "$value": "{color.text.faint}",
+        "$description": "The 'Other' bucket and incomplete or faded data."
+      },
+      "grid": {
+        "$value": "{color.line.faint}",
+        "$description": "Gridlines."
+      },
+      "axis": {
+        "$value": "{color.text.muted}",
+        "$description": "Axis labels and ticks."
+      },
+      "reference": {
+        "$value": "{color.line.default}",
+        "$description": "Reference lines (an average, a target). Draw them dashed."
+      },
+      "cursor": {
+        "$value": "{color.wash}",
+        "$description": "The hover band behind a hovered bar or point."
       }
     }
   }

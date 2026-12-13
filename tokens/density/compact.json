@@ -1,0 +1,25 @@
+{
+  "$description": "Compact density, for dense tools: tables of transactions, editor toolbars, filter rows. Set data-jr-density=\"compact\" on any element; everything inside tightens. Text in running copy keeps its size.",
+  "space": {
+    "$type": "dimension",
+    "button-y": { "$value": "6px", "$description": "Button padding, top and bottom." },
+    "button-x": { "$value": "12px", "$description": "Button padding, left and right." },
+    "button-large-y": { "$value": "10px", "$description": "Large button padding, top and bottom." },
+    "button-large-x": { "$value": "18px", "$description": "Large button padding, left and right." },
+    "field-x": { "$value": "10px", "$description": "Field padding, left and right." },
+    "field-gap": { "$value": "6px", "$description": "Between a field's label, input and hint." },
+    "panel-y": { "$value": "12px", "$description": "Panel padding, top and bottom." },
+    "panel-x": { "$value": "16px", "$description": "Panel padding, left and right." },
+    "bar": { "$value": "44px", "$description": "Height of a title bar." },
+    "cell-y": { "$value": "4px", "$description": "Table cell padding, top and bottom." },
+    "cell-x": { "$value": "8px", "$description": "Table cell padding, left and right." },
+    "chip-y": { "$value": "3px", "$description": "Chip padding, top and bottom." },
+    "chip-x": { "$value": "7px", "$description": "Chip padding, left and right." }
+  },
+  "control": {
+    "$type": "dimension",
+    "font": { "$value": "13px", "$description": "Button, chip and segment labels." },
+    "font-large": { "$value": "14px", "$description": "The large button's label. Fields keep 16px on touch screens (see forms.css), so iOS doesn't zoom." },
+    "font-small": { "$value": "11px", "$description": "Chips, badges, table headers, segments." }
+  }
+}

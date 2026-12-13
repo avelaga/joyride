@@ -1,0 +1,298 @@
+/* Joyride media: Lightbox, JustifiedGallery, FloatingAction.
+   The photos supply the colour; everything around them stays quiet. Photos fade in once
+   loaded over a placeholder, so nothing is ever half-drawn. */
+
+@keyframes jr-media-fade-in { from { opacity: 0; } }
+@keyframes jr-media-fade-out { to { opacity: 0; } }
+
+/* ---------- Lightbox */
+
+/* The page colour fills the screen: no panel, no frame, just the photo */
+.jr-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jr-layer-overlay);
+  background: var(--jr-color-bg);
+}
+.jr-lightbox-overlay[data-state='open'] { animation: jr-media-fade-in var(--jr-duration-quick) var(--jr-easing-standard); }
+.jr-lightbox-overlay[data-state='closed'] { animation: jr-media-fade-out var(--jr-duration-quick) var(--jr-easing-standard); }
+
+.jr-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: var(--jr-layer-modal);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-weight: var(--jr-weight-body);
+  outline: none;
+}
+.jr-lightbox[data-state='open'] { animation: jr-media-fade-in var(--jr-duration-quick) var(--jr-easing-standard); }
+.jr-lightbox[data-state='closed'] { animation: jr-media-fade-out var(--jr-duration-quick) var(--jr-easing-standard); }
+
+/* The stage takes swipes, so the browser mustn't scroll or zoom it */
+.jr-lightbox-stage {
+  position: relative;
+  min-height: 0;
+  touch-action: none;
+}
+.jr-lightbox-frame {
+  position: absolute;
+  inset: max(16px, env(safe-area-inset-top, 0px)) 72px 8px;
+}
+.jr-lightbox[data-caption-hidden] .jr-lightbox-frame { bottom: max(16px, env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 600px) {
+  .jr-lightbox-frame { inset: 0; }
+}
+.jr-lightbox-low,
+.jr-lightbox-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.jr-lightbox-img {
+  opacity: 0;
+  transition: opacity var(--jr-duration-photo) var(--jr-easing-standard);
+}
+.jr-lightbox-img[data-loaded] { opacity: 1; }
+
+/* Each side's third of the photo steps back or forward on click */
+.jr-lightbox-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 33%;
+  cursor: pointer;
+}
+.jr-lightbox-zone--prev { left: 0; cursor: w-resize; }
+.jr-lightbox-zone--next { right: 0; cursor: e-resize; }
+
+.jr-lightbox-close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+}
+.jr-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.jr-lightbox-nav--prev { left: max(16px, env(safe-area-inset-left, 0px)); }
+.jr-lightbox-nav--next { right: max(16px, env(safe-area-inset-right, 0px)); }
+/* On phones the arrows would sit on the photo: swipes and the side zones step instead */
+@media (max-width: 600px) {
+  .jr-lightbox-nav { display: none; }
+}
+.jr-lightbox-close .jr-button,
+.jr-lightbox-nav .jr-button { background: var(--jr-color-bg); }
+
+/* The caption bar: what it is on the left, where you are on the right */
+.jr-lightbox-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--jr-space-bar);
+  padding: 8px max(16px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.jr-lightbox[data-caption-hidden] .jr-lightbox-bar { display: none; }
+.jr-lightbox-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+  flex: 1;
+}
+.jr-lightbox-caption-text {
+  font-size: 16px;
+  line-height: 1.4;
+}
+.jr-lightbox-meta,
+.jr-lightbox-counter {
+  font-family: var(--jr-font-mono);
+  font-size: 11px;
+  font-weight: var(--jr-weight-ui);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+}
+.jr-lightbox-counter {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.jr-lightbox-actions {
+  display: flex;
+  gap: var(--jr-space-toolbar-gap);
+  flex: none;
+}
+
+/* ---------- JustifiedGallery */
+
+.jr-gallery {
+  position: relative;
+  /* Each tile and header is placed absolutely from the layout maths */
+  contain: layout;
+}
+.jr-gallery--selecting { user-select: none; }
+
+.jr-gallery-header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--jr-space-nav-gap);
+  min-width: 0;
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-weight: var(--jr-weight-body);
+}
+
+/* The current section's header, pinned while you scroll through its rows */
+.jr-gallery-pin {
+  position: sticky;
+  top: var(--jr-gallery-sticky-top, 0px);
+  z-index: var(--jr-layer-sticky);
+  height: 0;
+}
+.jr-gallery-header--pinned {
+  position: absolute;
+  top: 0;
+  height: 44px;
+  background: var(--jr-color-bg);
+  border-top: 0;
+  border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  animation: jr-media-fade-in var(--jr-duration-quick) var(--jr-easing-standard);
+}
+
+.jr-gallery-tile {
+  all: unset;
+  position: absolute;
+  box-sizing: border-box;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--jr-radius-panel);
+  cursor: zoom-in;
+}
+.jr-gallery--selecting .jr-gallery-tile { cursor: pointer; }
+.jr-gallery-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity var(--jr-duration-photo) var(--jr-easing-standard);
+}
+.jr-gallery-tile img[data-loaded] { opacity: 1; }
+.jr-gallery-tile:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: calc(-1 * var(--jr-line-width) - 2px);
+  z-index: 1;
+}
+
+/* Corner marks (a star, a lock), set on the photo in the page colour */
+.jr-gallery-overlay {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  color: var(--jr-color-text);
+  filter: drop-shadow(0 0 1px var(--jr-color-bg));
+  pointer-events: none;
+}
+
+/* Selection: a dotted box in each corner, the selected ones inverted with a tick */
+.jr-gallery-check {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-text);
+  border-radius: var(--jr-radius-control);
+  background: var(--jr-color-bg);
+  color: var(--jr-color-bg);
+  pointer-events: none;
+}
+.jr-gallery-tile[data-selected] .jr-gallery-check {
+  border-style: solid;
+  background: var(--jr-color-text);
+}
+.jr-gallery-tile[data-selected] img { opacity: 0.6; }
+
+/* The box swept by a drag-select */
+.jr-select-rect {
+  z-index: 2;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-text);
+  background: var(--jr-color-wash);
+}
+
+/* ---------- FloatingAction */
+
+.jr-floating-action {
+  all: unset;
+  position: fixed;
+  bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+  z-index: var(--jr-layer-sticky);
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--jr-space-button-y) var(--jr-space-button-x);
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-chip);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  /* Hidden: fade out, then stop being clickable */
+  transition:
+    opacity var(--jr-duration-quick) var(--jr-easing-standard),
+    transform var(--jr-duration-quick) var(--jr-easing-settle),
+    visibility 0s linear var(--jr-duration-quick),
+    background-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-floating-action--end { right: max(24px, calc(env(safe-area-inset-right, 0px) + 12px)); }
+.jr-floating-action--center { left: 50%; translate: -50% 0; }
+.jr-floating-action[data-visible] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--jr-duration-quick) var(--jr-easing-standard),
+    transform var(--jr-duration-quick) var(--jr-easing-settle),
+    visibility 0s,
+    background-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-floating-action:hover { background: var(--jr-color-wash); }
+.jr-floating-action:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-lightbox-overlay,
+  .jr-lightbox,
+  .jr-gallery-header--pinned { animation: none; }
+  .jr-lightbox-img,
+  .jr-gallery-tile img,
+  .jr-floating-action { transition: none; }
+  .jr-floating-action { transform: none; }
+}

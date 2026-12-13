@@ -32,23 +32,41 @@ Type styles are classes: `.jr-type-title`, `.jr-type-label`, `.jr-type-body-long
 
 | Group | Components |
 |---|---|
-| Actions and text | `Button`, `IconButton`, `Link`, `Label`, `MetaLine`, `Marker`, `Badge` |
-| Forms | `TextField`, `Checkbox`, `Switch`, `RadioGroup`, `Select` |
-| Overlays | `Dialog`, `Sheet`, `Popover`, `Tooltip`, `Menu`, `Toast` (`ToastProvider`, `useToast`) |
-| Navigation | `Tabs`, `Accordion`, `Breadcrumb`, `Pagination` |
-| Display | `Card`, `Image`, `Table`, `Spinner`, `Progress`, `Skeleton`, `EmptyState` |
+| Actions and text | `Button`, `IconButton`, `Link`, `Label`, `MetaLine`, `Marker`, `Badge`, `Chip`, `ToggleChip`, `ChipGroup`, `Kbd` |
+| Forms | `TextField`, `Checkbox`, `Switch`, `RadioGroup`, `Select`, `Combobox`, `TagInput`, `DateField`, `MonthField`, `DateRangeField`, `PeriodStepper`, `FileDrop`, `FileResults`, `ImagePicker` |
+| Overlays | `Dialog`, `Sheet`, `Popover`, `Tooltip`, `Menu`, `Toast`, `ConfirmDialog`, `PromptDialog`, `useConfirm`, `usePrompt`, `Lightbox` |
+| Feedback | `Banner`, `StatusIndicator`, `Spinner`, `Progress`, `Skeleton`, `EmptyState`, `RelativeTime` |
+| Navigation | `AppHeader`, `PageHeader`, `SectionHeader`, `Tabs`, `Accordion`, `Breadcrumb`, `Pagination`, `Pager`, `Toolbar`, `ToggleButton`, `BulkActionBar`, `FloatingAction`, `ThemeToggle` |
+| Data | `Table` (sort, select, expand, row actions, phone stacking), `Stat`, `Delta`, `Meter`, `DescriptionList`, `Legend` |
+| Media and text | `Card`, `Image`, `JustifiedGallery`, `Prose` |
 | Layout | `Container`, `Stack`, `Grid`, `Divider`, `Panel` |
-| Icons | `CheckIcon`, `ChevronDownIcon`, `CloseIcon` and seven more |
+| Hooks | `useMode`, `useHotkeys`, `useLocalPreference`, `useSwipe`, `useDragSelect`, `useMeasure`, `useInvertSweep` |
+| Utilities | `formatMoney`, `formatPercent`, `formatCompact`, `formatDelta`, `formatMonth`, `formatDuration`, `formatRelative` |
+| Icons | 49, in 1px strokes: arrows, chevrons, status, files, editor, view density |
 
-Overlays render in a portal on `<body>`, so they take the mode set on `<html>`.
+Overlays render in a portal on `<body>`, so they take the theme and mode set on `<html>`.
 
-**Themes and modes.** Joyride is the system, and each redesign of the site is a theme. Components and token names carry over; values change. The current theme is **Halftone** (abhi.work V3, 2026). Each theme has a dark and a light mode: Halftone dark is V3 and the default, and Halftone light takes its cues from V2's white site.
+**Optional add-ons**, with their own entry points so a project that doesn't use them never installs their libraries:
+
+| Import | What | Needs |
+|---|---|---|
+| `joyride/charts` | `BarChart`, `StackedBarChart`, `LineChart`, `ChartTooltip`, `ChartPatterns`, `useChartTheme` | `recharts` 2.x |
+| `joyride/editor` | `RichTextEditor`, `EditorToolbar` | `@tiptap/react`, `@tiptap/starter-kit`, `@tiptap/extension-image`, `@tiptap/pm` 3.x |
+
+**Themes, modes and density.** Joyride is one set of components and token names; a theme gives them a project's look. Each theme has a dark and a light mode, and any element can be compact.
+
+| Theme | For | Look |
+|---|---|---|
+| **Halftone** (default) | abhi.work | Grayscale, one dotted line, square corners. Dark is V3; light takes its cues from V2's white site. |
+| **Spool** | the film archive | Warm paper and ink, solid hairlines, pill chips, a safelight accent. |
+| **Pebble** | the CMS | Nimbus Sans, the dotted line, 4–6px corners, meaning colours. |
+| **Dime** | the spending analyser | Quiet neutrals, rounded cards, a blue accent, a seven-colour chart palette. |
 
 ```html
-<html data-jr-mode="auto">  <!-- dark | light | auto (follows the system) -->
+<html data-jr-theme="spool" data-jr-mode="auto" data-jr-density="compact">
 ```
 
-Scope a theme with `data-jr-theme="<id>"`. Both attributes work on any element, so one section can be light inside a dark page.
+All three attributes work on any element. Put the `modeScript` export in a `<script>` in `<head>` so the stored mode applies before first paint. A theme is a folder in `tokens/themes/<name>/` (`dark.json`, `light.json`, `theme.json`); see **Foundations / Themes** in Storybook.
 
 | Import | What |
 |---|---|

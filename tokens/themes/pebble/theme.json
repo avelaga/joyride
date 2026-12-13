@@ -1,0 +1,97 @@
+{
+  "$description": "Pebble: a headless blog CMS. Nimbus Sans, the dotted line, small rounded corners, and colours that mean things: blue acts, green is live, amber needs attention, red deletes. Values from pebble/editor/src/app/globals.css.",
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "Nimbus Sans",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Nimbus Sans, declared by the app at 400 and 700."
+    },
+    "display": {
+      "$value": [
+        "Nimbus Sans",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Headings."
+    },
+    "strong": {
+      "$value": [
+        "Nimbus Sans",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Strong."
+    },
+    "button": {
+      "$value": [
+        "Nimbus Sans",
+        "Helvetica Neue",
+        "Helvetica",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Buttons."
+    },
+    "mono": {
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Monaco",
+        "monospace"
+      ],
+      "$description": "Code and the HTML editor."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "body": {
+      "$value": 400,
+      "$description": "Body."
+    },
+    "ui": {
+      "$value": 400,
+      "$description": "Interface."
+    },
+    "display": {
+      "$value": 700,
+      "$description": "Headings."
+    },
+    "strong": {
+      "$value": 700,
+      "$description": "Strong."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "6px",
+      "$description": "Buttons, fields, the writing area."
+    },
+    "chip": {
+      "$value": "4px",
+      "$description": "Tags, toolbar buttons, code."
+    },
+    "panel": {
+      "$value": "6px",
+      "$description": "Panels and dialogs."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fade": {
+      "$value": "0.15s",
+      "$description": "Pebble is a tool: hover and state changes are quick."
+    }
+  }
+}

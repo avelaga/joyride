@@ -15,6 +15,12 @@ export interface PaginationProps extends Omit<HTMLAttributes<HTMLElement>, 'onCh
   as?: ElementType;
   /** Pages shown either side of the current one before an ellipsis. Default 1. */
   siblings?: number;
+  /**
+   * - `numbered` (default): every nearby page as a box.
+   * - `compact`: Previous, "Page 3 of 12", Next. For tight spaces and lists where jumping
+   *   to page 7 isn't useful.
+   */
+  variant?: 'numbered' | 'compact';
 }
 
 type Slot = number | 'gap-start' | 'gap-end';
@@ -42,7 +48,7 @@ export function paginationRange(page: number, pageCount: number, siblings = 1): 
  * <Pagination page={3} pageCount={12} getHref={(p) => `/portfolio?page=${p}`} />
  */
 export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination(
-  { page, pageCount, onPageChange, getHref, as: LinkComponent = 'a', siblings = 1, className, ...rest },
+  { page, pageCount, onPageChange, getHref, as: LinkComponent = 'a', siblings = 1, variant = 'numbered', className, ...rest },
   ref,
 ) {
   const control = (target: number, content: ReactNode, opts: { label?: string; current?: boolean; disabled?: boolean; step?: boolean }) => {
@@ -77,6 +83,20 @@ export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagi
       </button>
     );
   };
+
+  if (variant === 'compact') {
+    return (
+      <nav aria-label="Pagination" {...rest} ref={ref} className={cx('jr-pagination', 'jr-pagination--compact', className)}>
+        <ul className="jr-pagination-list">
+          <li>{control(page - 1, <ChevronLeftIcon />, { label: 'Previous page', disabled: page <= 1, step: true })}</li>
+          <li className="jr-pagination-status jr-tabular">
+            Page {page} of {pageCount}
+          </li>
+          <li>{control(page + 1, <ChevronRightIcon />, { label: 'Next page', disabled: page >= pageCount, step: true })}</li>
+        </ul>
+      </nav>
+    );
+  }
 
   return (
     <nav aria-label="Pagination" {...rest} ref={ref} className={cx('jr-pagination', className)}>

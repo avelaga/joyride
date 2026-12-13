@@ -16,10 +16,20 @@
 .jr-choice-label {
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
   color: var(--jr-color-text);
   cursor: pointer;
+}
+/* What a checkbox reveals when checked, under its label */
+.jr-choice-details {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+  animation: jr-fade-in var(--jr-duration-quick) var(--jr-easing-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-choice-details { animation: none; }
 }
 .jr-choice:has([data-disabled]) .jr-choice-label {
   opacity: var(--jr-opacity-disabled);
@@ -92,8 +102,8 @@
   border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
   line-height: 1.55;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -113,6 +123,16 @@
   text-decoration: line-through;
   cursor: default;
 }
+
+.jr-segment { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.jr-segment-icon { display: inline-flex; }
+.jr-segment--icon { min-width: 0; padding: 10px; }
+.jr-segmented--small .jr-segment { min-width: 0; padding: var(--jr-space-chip-y) var(--jr-space-chip-x); }
+.jr-segmented--small .jr-segment--icon { padding: var(--jr-space-chip-y); }
+/* A disabled group dims its label too, so the whole question reads as unavailable */
+.jr-field--disabled > .jr-label { opacity: var(--jr-opacity-disabled); }
+/* A locked group isn't sold out: dim the options, don't strike them through */
+.jr-field--disabled .jr-segment[data-disabled] { opacity: var(--jr-opacity-disabled); text-decoration: none; }
 
 /* Switch: a dotted track and a square thumb. On fills with accent; the thumb slides. */
 .jr-switch {
@@ -178,7 +198,7 @@
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
 }
 .jr-select-viewport { padding: 4px 0; }
@@ -203,16 +223,27 @@
   cursor: default;
 }
 .jr-select-check { display: flex; }
+.jr-select-label { display: block; padding: 8px var(--jr-space-field-x) 4px; }
+.jr-select-separator {
+  height: 0;
+  margin: 4px 0;
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+}
+
 
 /* Icon button: square, and exactly Button's height, so the two line up in a row */
 .jr-button.jr-icon-button {
   padding: 0;
-  width: calc(var(--jr-space-button-y) * 2 + 14px * 1.2 + var(--jr-line-width) * 2);
-  height: calc(var(--jr-space-button-y) * 2 + 14px * 1.2 + var(--jr-line-width) * 2);
+  width: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font) * 1.2 + var(--jr-line-width) * 2);
+  height: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font) * 1.2 + var(--jr-line-width) * 2);
 }
 .jr-button.jr-icon-button--large {
-  width: calc(var(--jr-space-button-large-y) * 2 + 16px * 1.2 + var(--jr-line-width) * 2);
-  height: calc(var(--jr-space-button-large-y) * 2 + 16px * 1.2 + var(--jr-line-width) * 2);
+  width: calc(var(--jr-space-button-large-y) * 2 + var(--jr-control-font-large) * 1.2 + var(--jr-line-width) * 2);
+  height: calc(var(--jr-space-button-large-y) * 2 + var(--jr-control-font-large) * 1.2 + var(--jr-line-width) * 2);
+}
+.jr-button.jr-icon-button--small {
+  width: calc(var(--jr-space-chip-y) * 2 + var(--jr-control-font-small) * 1.2 + var(--jr-line-width) * 2 + 4px);
+  height: calc(var(--jr-space-chip-y) * 2 + var(--jr-control-font-small) * 1.2 + var(--jr-line-width) * 2 + 4px);
 }
 
 /* Keyboard focus: the one solid line */
@@ -231,3 +262,10 @@
   .jr-switch,
   .jr-switch-thumb { transition: none; }
 }
+
+/* Corner roles. Halftone squares everything (all 0); a theme can round them. */
+.jr-checkbox,
+.jr-radio,
+.jr-segment,
+.jr-switch { border-radius: var(--jr-radius-control); }
+.jr-select-content { border-radius: var(--jr-radius-panel); }

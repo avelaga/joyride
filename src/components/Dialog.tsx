@@ -25,8 +25,15 @@ interface OverlayBaseProps {
 }
 
 export interface DialogProps extends OverlayBaseProps {
-  /** `default` 560px wide, `wide` 880px, both capped to the window. */
+  /** `default` 560px wide, `wide` 880px, both capped to the window. Ignored when `bare`. */
   size?: 'default' | 'wide';
+  /**
+   * - `panel` (default): the dotted panel with a title bar and actions.
+   * - `bare`: no panel. The content sits on its own, centred over an opaque veil, for a
+   *   lightbox or a full-screen photo. The title is still required but visually hidden;
+   *   a click on the veil, Escape or the close button in the corner closes it.
+   */
+  variant?: 'panel' | 'bare';
 }
 
 export interface SheetProps extends OverlayBaseProps {
@@ -34,12 +41,25 @@ export interface SheetProps extends OverlayBaseProps {
   side?: 'right' | 'left' | 'bottom';
 }
 
+const BareBody = ({ title, description, children }: Pick<OverlayBaseProps, 'title' | 'description' | 'children'>) => (
+  <>
+    <RadixDialog.Title className="jr-visually-hidden">{title}</RadixDialog.Title>
+    {description && <RadixDialog.Description className="jr-visually-hidden">{description}</RadixDialog.Description>}
+    <RadixDialog.Close asChild>
+      <IconButton label="Close" tooltip={false} className="jr-dialog-bare-close">
+        <CloseIcon />
+      </IconButton>
+    </RadixDialog.Close>
+    {children}
+  </>
+);
+
 const Body = ({ title, description, children, actions }: Pick<OverlayBaseProps, 'title' | 'description' | 'children' | 'actions'>) => (
   <>
     <div className="jr-dialog-header">
       <RadixDialog.Title className="jr-type-title jr-dialog-title">{title}</RadixDialog.Title>
       <RadixDialog.Close asChild>
-        <IconButton label="Close">
+        <IconButton label="Close" tooltip={false}>
           <CloseIcon />
         </IconButton>
       </RadixDialog.Close>
@@ -62,20 +82,21 @@ const Body = ({ title, description, children, actions }: Pick<OverlayBaseProps, 
  *   actions={<><DialogClose asChild><Button>Keep it</Button></DialogClose><Button variant="primary">Remove</Button></>} />
  */
 export const Dialog = forwardRef<HTMLDivElement, DialogProps>(function Dialog(
-  { open, defaultOpen, onOpenChange, trigger, size = 'default', className, ...body },
+  { open, defaultOpen, onOpenChange, trigger, size = 'default', variant = 'panel', className, ...body },
   ref,
 ) {
+  const bare = variant === 'bare';
   return (
     <RadixDialog.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger && <RadixDialog.Trigger asChild>{trigger}</RadixDialog.Trigger>}
       <RadixDialog.Portal>
-        <RadixDialog.Overlay className="jr-overlay" />
+        <RadixDialog.Overlay className={cx('jr-overlay', bare && 'jr-overlay--bare')} />
         <RadixDialog.Content
           ref={ref}
-          className={cx('jr-dialog', size === 'wide' && 'jr-dialog--wide', className)}
+          className={cx(bare ? 'jr-dialog-bare' : 'jr-dialog', !bare && size === 'wide' && 'jr-dialog--wide', className)}
           {...(body.description ? {} : { 'aria-describedby': undefined })}
         >
-          <Body {...body} />
+          {bare ? <BareBody {...body} /> : <Body {...body} />}
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>

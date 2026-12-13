@@ -1,0 +1,241 @@
+{
+  "$description": "Spool, dark.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "#121211",
+      "$description": "The page."
+    },
+    "surface": {
+      "$value": "#1b1b19",
+      "$description": "A raised fill."
+    },
+    "text": {
+      "default": {
+        "$value": "#e8e5de",
+        "$description": "Headlines, values, current."
+      },
+      "body": {
+        "$value": "rgba(232, 229, 222, 0.88)",
+        "$description": "Running text."
+      },
+      "muted": {
+        "$value": "#8a867e",
+        "$description": "Labels, meta, links at rest."
+      },
+      "faint": {
+        "$value": "rgba(232, 229, 222, 0.4)",
+        "$description": "Separators only."
+      },
+      "dim": {
+        "$value": "rgba(232, 229, 222, 0.35)",
+        "$description": "Things set back."
+      }
+    },
+    "line": {
+      "default": {
+        "$value": "#6b6862",
+        "$description": "Outlines and rules on controls."
+      },
+      "soft": {
+        "$value": "#2b2a27",
+        "$description": "Rules between rows."
+      },
+      "faint": {
+        "$value": "#2b2a27",
+        "$description": "Placeholder frames."
+      }
+    },
+    "underline": {
+      "$value": "rgba(232, 229, 222, 0.35)",
+      "$description": "Link underline at rest."
+    },
+    "wash": {
+      "$value": "rgba(232, 229, 222, 0.07)",
+      "$description": "Hover fill."
+    },
+    "pressed": {
+      "$value": "{color.text.muted}",
+      "$description": "Secondary label while pressed."
+    },
+    "grid-dot": {
+      "$value": "#2b2a27",
+      "$description": "Background dot grid, where a project uses one."
+    },
+    "primary": {
+      "default": {
+        "$value": "#e8e5de",
+        "$description": "The primary action's fill."
+      },
+      "hover": {
+        "$value": "#ffffff",
+        "$description": "Primary fill on hover."
+      },
+      "border": {
+        "$value": "#e8e5de",
+        "$description": "Primary outline."
+      },
+      "on": {
+        "$value": "#121211",
+        "$description": "Label on primary."
+      },
+      "on-pressed": {
+        "$value": "#121211",
+        "$description": "Label while pressed."
+      }
+    },
+    "pending": {
+      "default": {
+        "$value": "#e0774c",
+        "$description": "An action running."
+      },
+      "on": {
+        "$value": "#121211",
+        "$description": "Label on pending."
+      }
+    },
+    "focus": {
+      "$value": "#e0774c",
+      "$description": "Keyboard focus ring."
+    },
+    "accent": {
+      "default": {
+        "$value": "#e0774c",
+        "$description": "The brand colour: selection, the current tab's rule, checked boxes."
+      },
+      "on": {
+        "$value": "#121211",
+        "$description": "Content on accent."
+      }
+    },
+    "status": {
+      "$description": "States a component reports, told by word and icon as well as colour.",
+      "success": {
+        "default": {
+          "$value": "#e8e5de",
+          "$description": "Text and icons: success."
+        },
+        "fill": {
+          "$value": "rgba(232, 229, 222, 0.07)",
+          "$description": "Tinted background."
+        },
+        "line": {
+          "$value": "#6b6862",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "warning": {
+        "default": {
+          "$value": "#e0774c",
+          "$description": "Text and icons: warning."
+        },
+        "fill": {
+          "$value": "rgba(224, 119, 76, 0.12)",
+          "$description": "Tinted background."
+        },
+        "line": {
+          "$value": "#e0774c",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "danger": {
+        "default": {
+          "$value": "#e0774c",
+          "$description": "Text and icons: danger."
+        },
+        "fill": {
+          "$value": "rgba(224, 119, 76, 0.12)",
+          "$description": "Tinted background."
+        },
+        "line": {
+          "$value": "#e0774c",
+          "$description": "Outline of a status surface."
+        }
+      },
+      "info": {
+        "default": {
+          "$value": "#e8e5de",
+          "$description": "Text and icons: info."
+        },
+        "fill": {
+          "$value": "rgba(232, 229, 222, 0.07)",
+          "$description": "Tinted background."
+        },
+        "line": {
+          "$value": "#6b6862",
+          "$description": "Outline of a status surface."
+        }
+      }
+    },
+    "delta": {
+      "$description": "Good and bad change, decoupled from up and down.",
+      "positive": {
+        "$value": "{color.status.success}",
+        "$description": "Better."
+      },
+      "negative": {
+        "$value": "{color.status.danger}",
+        "$description": "Worse."
+      },
+      "neutral": {
+        "$value": "{color.text.muted}",
+        "$description": "No real change."
+      }
+    },
+    "viz": {
+      "$description": "Chart series, assigned by rank so every chart in a product agrees.",
+      "1": {
+        "$value": "#e8e5de",
+        "$description": "Series 1."
+      },
+      "2": {
+        "$value": "#e0774c",
+        "$description": "Series 2."
+      },
+      "3": {
+        "$value": "#b4afa5",
+        "$description": "Series 3."
+      },
+      "4": {
+        "$value": "#8a867e",
+        "$description": "Series 4."
+      },
+      "5": {
+        "$value": "#c9a27e",
+        "$description": "Series 5."
+      },
+      "6": {
+        "$value": "#6b6862",
+        "$description": "Series 6."
+      },
+      "7": {
+        "$value": "#d8d4cb",
+        "$description": "Series 7."
+      },
+      "8": {
+        "$value": "#a5643f",
+        "$description": "Series 8."
+      },
+      "other": {
+        "$value": "#6b6862",
+        "$description": "The 'Other' bucket; faded data."
+      },
+      "grid": {
+        "$value": "#2b2a27",
+        "$description": "Gridlines."
+      },
+      "axis": {
+        "$value": "{color.text.muted}",
+        "$description": "Axis labels."
+      },
+      "reference": {
+        "$value": "{color.text.muted}",
+        "$description": "Reference lines, dashed."
+      },
+      "cursor": {
+        "$value": "{color.wash}",
+        "$description": "Hover band behind a bar."
+      }
+    }
+  }
+}

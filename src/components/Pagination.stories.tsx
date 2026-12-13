@@ -39,3 +39,11 @@ export const Links: Story = { args: { page: 1, getHref: (p: number) => `#page-${
 
 /** Few enough pages that there's no ellipsis. */
 export const Short: Story = { args: { page: 2, pageCount: 4, getHref: (p: number) => `#page-${p}` } };
+
+/** Previous, "Page 3 of 12", Next: for tight spaces, and lists where jumping to page 7 isn't useful. */
+export const Compact: Story = {
+  render: () => {
+    const [page, setPage] = useState(3);
+    return <Pagination variant="compact" page={page} pageCount={12} onPageChange={setPage} />;
+  },
+};

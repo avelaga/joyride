@@ -1,0 +1,97 @@
+{
+  "$description": "Spool: a self-hosted film archive. Warm paper and ink, solid hairlines, pill chips, and one accent: the darkroom safelight. Values from spool/app/globals.css.",
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "display": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "strong": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "button": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "mono": {
+      "$value": [
+        "ui-monospace",
+        "SF Mono",
+        "JetBrains Mono",
+        "Menlo",
+        "monospace"
+      ],
+      "$description": "Labels and meta, in Spool's mono."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "body": {
+      "$value": 400,
+      "$description": "Body."
+    },
+    "ui": {
+      "$value": 400,
+      "$description": "Interface."
+    },
+    "display": {
+      "$value": 600,
+      "$description": "Headings."
+    },
+    "strong": {
+      "$value": 600,
+      "$description": "Strong."
+    }
+  },
+  "line": {
+    "style": {
+      "$type": "strokeStyle",
+      "$value": "solid",
+      "$description": "Spool draws solid hairlines."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "8px",
+      "$description": "Buttons and fields."
+    },
+    "chip": {
+      "$value": "999px",
+      "$description": "Filter chips are pills."
+    },
+    "panel": {
+      "$value": "12px",
+      "$description": "Panels and the viewer's bars."
+    }
+  }
+}

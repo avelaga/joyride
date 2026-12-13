@@ -1,0 +1,19 @@
+{
+  "$description": "Halftone values that don't change with the mode.",
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corner roles. Halftone squares everything; a theme can round them. The marker and radio dots are round in every theme.",
+    "control": {
+      "$value": "0",
+      "$description": "Buttons, fields, checkboxes, segments, icon buttons."
+    },
+    "chip": {
+      "$value": "0",
+      "$description": "Chips and badges. A theme may make these pills."
+    },
+    "panel": {
+      "$value": "0",
+      "$description": "Cards, panels, dialogs, popovers, menus, toasts, tables."
+    }
+  }
+}

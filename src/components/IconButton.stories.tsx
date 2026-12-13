@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
-import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, PlusIcon } from './Icon';
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon, CloseIcon, PlusIcon, TrashIcon } from './Icon';
 import { IconButton } from './IconButton';
 
 const meta = {
@@ -9,7 +9,8 @@ const meta = {
   args: { label: 'Close', children: <CloseIcon /> },
   argTypes: {
     variant: { control: 'inline-radio', options: ['secondary', 'primary'] },
-    size: { control: 'inline-radio', options: ['default', 'large'] },
+    size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
+    tone: { control: 'inline-radio', options: ['default', 'danger'] },
   },
 } satisfies Meta<typeof IconButton>;
 
@@ -55,3 +56,9 @@ export const BesideButtons: Story = {
 };
 
 export const Disabled: Story = { args: { disabled: true } };
+
+/** Small, for toolbars and table rows. */
+export const Small: Story = { args: { size: 'small', label: 'Delete', tone: 'danger', children: <TrashIcon size="sm" /> } };
+
+/** The label shows as a tooltip on hover and keyboard focus. Turn it off where the meaning is plain and the tooltip would get in the way. */
+export const WithoutTooltip: Story = { args: { tooltip: false } };

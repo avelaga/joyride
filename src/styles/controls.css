@@ -1,0 +1,276 @@
+/* Joyride controls: Chip, ToggleChip, ChipGroup, TagInput, Toolbar, ToggleButton,
+   BulkActionBar, Kbd. Selected = inverted, at once. Every value from tokens. */
+
+/* Chip: a small labelled box in the dotted line */
+.jr-chip {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: var(--jr-space-chip-y) var(--jr-space-chip-x);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-chip);
+  background: transparent;
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.jr-chip-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jr-chip-icon { display: inline-flex; }
+.jr-chip-count {
+  color: var(--jr-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.jr-chip--removable { padding-right: 4px; }
+.jr-chip-remove {
+  all: unset;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: var(--jr-radius-chip);
+  color: var(--jr-color-text-muted);
+  cursor: pointer;
+  transition: color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-chip-remove:hover { color: var(--jr-color-text); }
+
+/* Toggle chips and the group's own chips are buttons */
+.jr-chip--toggle,
+.jr-chip--more,
+.jr-chip--clear {
+  cursor: pointer;
+  transition:
+    background-color var(--jr-duration-fade) var(--jr-easing-standard),
+    color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-chip--toggle:hover:not(:disabled, [aria-pressed='true']),
+.jr-chip--more:hover,
+.jr-chip--clear:hover { background: var(--jr-color-wash); }
+
+/* On: inverted, instantly. The count stays readable on the inverted fill. */
+.jr-chip--toggle[aria-pressed='true'] {
+  background: var(--jr-color-text);
+  border-color: var(--jr-color-text);
+  color: var(--jr-color-bg);
+  transition: none;
+}
+.jr-chip--toggle[aria-pressed='true'] .jr-chip-count { color: inherit; opacity: 0.7; }
+.jr-chip--toggle:disabled {
+  opacity: var(--jr-opacity-unavailable);
+  cursor: default;
+}
+.jr-chip--more,
+.jr-chip--clear { color: var(--jr-color-text-muted); border-color: var(--jr-color-line-soft); }
+
+/* Chip group: a label, then chips that wrap */
+.jr-chip-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px 16px;
+  min-width: 0;
+}
+.jr-chip-group-label {
+  flex: none;
+  min-width: 72px;
+}
+.jr-chip-group-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.jr-chip-slot { display: inline-flex; max-width: 100%; }
+@media (max-width: 600px) {
+  .jr-chip-group { flex-direction: column; align-items: stretch; }
+}
+
+/* Tag input: chips and the text input inside one field outline */
+.jr-tag-input {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font-large) * 1.55);
+  padding-block: calc(var(--jr-space-button-y) / 2);
+  cursor: text;
+}
+.jr-tag-input:focus-within {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+.jr-tag-input--disabled { opacity: var(--jr-opacity-disabled); cursor: default; }
+.jr-tag-input-text {
+  all: unset;
+  flex: 1;
+  min-width: 8ch;
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font-large);
+  font-weight: var(--jr-weight-body);
+  line-height: 1.55;
+}
+.jr-tag-input-text::placeholder { color: var(--jr-color-text-muted); opacity: 1; }
+.jr-tag-suggestions {
+  margin: 0;
+  padding: 4px 0;
+  list-style: none;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-panel);
+  background: var(--jr-color-bg);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: var(--jr-control-font-large);
+  font-weight: var(--jr-weight-body);
+}
+.jr-tag-suggestions[hidden] { display: none; }
+.jr-tag-suggestion {
+  padding: 8px var(--jr-space-field-x);
+  cursor: pointer;
+}
+/* Highlighted inverts, like a Select option */
+.jr-tag-suggestion[data-highlighted],
+.jr-tag-suggestion:hover {
+  background: var(--jr-color-text);
+  color: var(--jr-color-bg);
+}
+
+/* Toolbar */
+.jr-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.jr-toolbar--vertical { flex-direction: column; align-items: stretch; }
+.jr-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--jr-space-toolbar-gap);
+}
+.jr-toolbar--vertical .jr-toolbar-group { flex-direction: column; }
+.jr-toolbar-separator {
+  align-self: stretch;
+  width: 0;
+  min-height: 20px;
+  border-left: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+}
+.jr-toolbar--vertical .jr-toolbar-separator {
+  width: auto;
+  min-height: 0;
+  border-left: 0;
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+}
+
+/* Toggle button: a secondary button that inverts when on */
+.jr-button.jr-toggle-button {
+  min-width: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font) * 1.2 + var(--jr-line-width) * 2);
+}
+.jr-button.jr-toggle-button--icon {
+  padding: 0;
+  width: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font) * 1.2 + var(--jr-line-width) * 2);
+  height: calc(var(--jr-space-button-y) * 2 + var(--jr-control-font) * 1.2 + var(--jr-line-width) * 2);
+}
+.jr-button.jr-toggle-button--small {
+  padding: 4px 8px;
+  font-size: var(--jr-control-font-small);
+}
+.jr-button.jr-toggle-button--small.jr-toggle-button--icon {
+  padding: 0;
+  min-width: 0;
+  width: calc(8px + var(--jr-control-font-small) * 1.2 + var(--jr-line-width) * 2 + 4px);
+  height: calc(8px + var(--jr-control-font-small) * 1.2 + var(--jr-line-width) * 2 + 4px);
+}
+.jr-button.jr-toggle-button[aria-pressed='true'],
+.jr-button.jr-toggle-button[aria-pressed='true']:hover {
+  background: var(--jr-color-text);
+  border-color: var(--jr-color-text);
+  color: var(--jr-color-bg);
+  transition: none;
+}
+
+/* Bulk action bar: sticks while a selection exists, fades in */
+.jr-bulk-bar {
+  position: sticky;
+  z-index: var(--jr-layer-sticky);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px var(--jr-space-panel-x);
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-panel);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-weight: var(--jr-weight-body);
+  animation: jr-bulk-in var(--jr-duration-quick) var(--jr-easing-settle);
+}
+.jr-bulk-bar--bottom { bottom: 16px; }
+.jr-bulk-bar--top { top: 16px; }
+.jr-bulk-bar-count { font-size: var(--jr-control-font); }
+.jr-bulk-bar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+@keyframes jr-bulk-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Kbd: a small dotted box in monospace */
+.jr-kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 5px;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  border-radius: var(--jr-radius-control);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-mono);
+  font-size: 11px;
+  font-weight: var(--jr-weight-ui);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.jr-kbd-combo {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--jr-font-mono);
+  font-size: 11px;
+  color: var(--jr-color-text-muted);
+}
+.jr-kbd-plus { padding-inline: 2px; }
+
+/* Keyboard focus: the one solid line */
+.jr-chip--toggle:focus-visible,
+.jr-chip--more:focus-visible,
+.jr-chip--clear:focus-visible,
+.jr-chip-remove:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-chip--toggle,
+  .jr-chip--more,
+  .jr-chip--clear,
+  .jr-chip-remove { transition: none; }
+  .jr-bulk-bar { animation: none; }
+}

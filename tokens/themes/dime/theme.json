@@ -1,0 +1,95 @@
+{
+  "$description": "Dime: a local credit card statement analyser. Quiet warm neutrals, rounded cards and pills, a blue accent, green for good and red for bad, and a seven-colour chart palette assigned by rank. Values from dime/frontend/src/styles.css and lib.ts.",
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif",
+        "Roboto"
+      ],
+      "$description": "System sans."
+    },
+    "display": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "strong": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    },
+    "button": {
+      "$value": [
+        "ui-sans-serif",
+        "-apple-system",
+        "BlinkMacSystemFont",
+        "Segoe UI",
+        "sans-serif"
+      ],
+      "$description": "System sans."
+    }
+  },
+  "weight": {
+    "$type": "fontWeight",
+    "body": {
+      "$value": 400,
+      "$description": "Body."
+    },
+    "ui": {
+      "$value": 400,
+      "$description": "Interface."
+    },
+    "display": {
+      "$value": 600,
+      "$description": "Headings and big numbers."
+    },
+    "strong": {
+      "$value": 600,
+      "$description": "Strong."
+    }
+  },
+  "line": {
+    "style": {
+      "$type": "strokeStyle",
+      "$value": "solid",
+      "$description": "Dime draws solid 1px borders."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "8px",
+      "$description": "Buttons, fields, segments."
+    },
+    "chip": {
+      "$value": "99px",
+      "$description": "Status pills and tags."
+    },
+    "panel": {
+      "$value": "10px",
+      "$description": "Cards."
+    }
+  },
+  "duration": {
+    "$type": "duration",
+    "fade": {
+      "$value": "0.15s",
+      "$description": "A tool: quick state changes."
+    }
+  }
+}

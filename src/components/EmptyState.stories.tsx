@@ -28,3 +28,6 @@ export const NoResults: Story = {
     action: undefined,
   },
 };
+
+/** One muted sentence, for a short list or a table that came back empty. */
+export const Inline: Story = { args: { inline: true, title: 'None found.' } };

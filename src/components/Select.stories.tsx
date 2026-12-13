@@ -33,3 +33,20 @@ export const Disabled: Story = { args: { disabled: true, defaultValue: 'us' } };
 
 /** Open, to show the list: the highlighted option inverts, the chosen one is ticked, unavailable ones are struck through. */
 export const Open: Story = { args: { defaultOpen: true, defaultValue: 'gb' } };
+
+/** Options in labelled groups, like categories and their subcategories. */
+export const Groups: Story = {
+  args: {
+    label: 'Category',
+    placeholder: 'Choose a category',
+    defaultOpen: true,
+    options: [
+      { group: 'Food', options: [{ value: 'groceries', label: 'Groceries' }, { value: 'dining', label: 'Dining out' }, { value: 'coffee', label: 'Coffee' }] },
+      { group: 'Travel', options: [{ value: 'flights', label: 'Flights' }, { value: 'trains', label: 'Trains' }] },
+      { group: 'Home', options: [{ value: 'rent', label: 'Rent' }, { value: 'utilities', label: 'Utilities', disabled: true }] },
+    ],
+  },
+};
+
+/** Small, for table cells and toolbars. */
+export const Small: Story = { args: { size: 'small', defaultValue: 'us' } };

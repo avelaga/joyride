@@ -41,7 +41,7 @@
   border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -123,7 +123,7 @@
   border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   font-size: 16px;
   line-height: 1.55;
 }
@@ -140,8 +140,8 @@
   background: var(--jr-color-text);
   color: var(--jr-color-bg);
   font-family: var(--jr-font-body);
-  font-size: 12px;
-  font-weight: 400;
+  font-size: var(--jr-control-font-small);
+  font-weight: var(--jr-weight-ui);
   line-height: 1.4;
   letter-spacing: 0.06em;
 }
@@ -162,7 +162,7 @@
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
 }
 .jr-menu[data-state='open'] { animation: jr-fade-in var(--jr-duration-quick) var(--jr-easing-standard); }
@@ -253,7 +253,7 @@
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
   font-size: 16px;
-  font-weight: 700;
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
 }
 .jr-toast[data-state='open'] { animation: jr-fade-in var(--jr-duration-quick) var(--jr-easing-standard); }
@@ -296,3 +296,36 @@
     transition: none !important;
   }
 }
+
+/* Bare dialog: no panel, for a lightbox. An opaque veil, the content centred on it at the
+   size of its media, and a close button fixed in the corner. */
+.jr-overlay--bare { background: var(--jr-color-bg); }
+.jr-dialog-bare {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: var(--jr-layer-modal);
+  max-width: 100vw;
+  max-height: 100vh;
+  transform: translate(-50%, -50%);
+  color: var(--jr-color-text);
+}
+.jr-dialog-bare:focus { outline: none; }
+.jr-dialog-bare[data-state='open'] { animation: jr-fade-in var(--jr-duration-quick) var(--jr-easing-standard); }
+.jr-dialog-bare .jr-dialog-bare-close {
+  position: fixed;
+  top: calc(var(--jr-space-gutter-phone) + env(safe-area-inset-top, 0px));
+  right: calc(var(--jr-space-gutter-phone) + env(safe-area-inset-right, 0px));
+}
+@media (prefers-reduced-motion: reduce) {
+  .jr-dialog-bare[data-state='open'] { animation: none; }
+}
+
+/* Corner roles. Halftone squares everything (all 0); a theme can round them. A sheet sits
+   flush against the window's edge, so it stays square. */
+.jr-dialog,
+.jr-popover,
+.jr-tooltip,
+.jr-menu,
+.jr-toast { border-radius: var(--jr-radius-panel); }
+.jr-dialog.jr-sheet { border-radius: 0; }

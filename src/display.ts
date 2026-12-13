@@ -5,7 +5,7 @@ export type { ImageProps } from './components/Image';
 export { Badge } from './components/Badge';
 export type { BadgeProps } from './components/Badge';
 export { Table } from './components/Table';
-export type { TableProps, TableColumn, TableRow } from './components/Table';
+export type { TableProps, TableColumn, TableRow, TableSort, TableRowOptions } from './components/Table';
 export { Spinner, Progress } from './components/Spinner';
 export type { SpinnerProps, ProgressProps } from './components/Spinner';
 export { Skeleton } from './components/Skeleton';

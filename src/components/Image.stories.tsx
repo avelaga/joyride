@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { placeholderImage } from '../stories/placeholderImage';
 import { Button } from './Button';
 import { Image } from './Image';
+import { LockIcon, StarFilledIcon } from './Icon';
 
 const meta = {
   title: 'Components/Image',
@@ -33,5 +34,25 @@ export const WatchTheFade: Story = {
         <Image key={seed} {...args} src={placeholderImage(seed + 20)} ratio="3 / 2" />
       </div>
     );
+  },
+};
+
+/** A placeholder colour holds the photo's place and mood until it arrives. */
+export const PlaceholderColour: Story = { args: { placeholder: 'rgb(58, 44, 36)', ratio: '3 / 2' } };
+
+/** A thumbnail shown at once underneath; the full photo fades in over it. */
+export const LowResFirst: Story = { args: { lowSrc: placeholderImage(2, 60, 40), ratio: '3 / 2' } };
+
+/** Corner glyphs over the photo, on a solid patch so they read on any photo. */
+export const WithOverlay: Story = {
+  args: {
+    ratio: '3 / 2',
+    style: { maxWidth: 480 },
+    overlay: (
+      <>
+        <StarFilledIcon label="Favourite" />
+        <LockIcon label="Private" />
+      </>
+    ),
   },
 };

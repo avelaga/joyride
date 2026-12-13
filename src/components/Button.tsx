@@ -1,4 +1,4 @@
-import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type MouseEvent, type ReactNode } from 'react';
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ElementType, type MouseEvent, type ReactElement, type ReactNode } from 'react';
 import { cx, ExternalMark, externalProps } from '../utils';
 
 interface ButtonOwnProps {
@@ -8,8 +8,21 @@ interface ButtonOwnProps {
    *   the primary action stands out by contrast alone.
    */
   variant?: 'primary' | 'secondary';
-  /** `large`: 16px label and more padding, for the single action a page exists for. */
-  size?: 'default' | 'large';
+  /**
+   * - `small`: tighter padding and a smaller label, for toolbars, table rows and dense tools.
+   * - `large`: 16px label and more padding, for the single action a page exists for.
+   */
+  size?: 'small' | 'default' | 'large';
+  /**
+   * `danger`: for actions that destroy something (Delete, Remove). A secondary danger button
+   * takes the `status.danger` colour for its label and line; a primary one fills with it.
+   * The label must still say what's destroyed: colour alone is never the warning.
+   */
+  tone?: 'default' | 'danger';
+  /** An icon before the label, e.g. `<TrashIcon />`. Decorative: the label names the action. */
+  icon?: ReactElement;
+  /** An icon after the label, e.g. `<ChevronDownIcon />` on a menu trigger. */
+  iconEnd?: ReactElement;
   /**
    * The action is running: V2's sending pink, disabled, `aria-busy`. Change the label too
    * ("sending..."). Use with `size="large"`: white on the pink only passes contrast at 16px.
@@ -50,13 +63,21 @@ const preventDefault = (e: MouseEvent) => e.preventDefault();
  * <Button href="https://github.com/avelaga/pebble" external>View on GitHub</Button>
  */
 export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonProps>(function Button(props, ref) {
-  const { variant = 'secondary', size = 'default', pending = false, className, children, ...rest } = props;
+  const { variant = 'secondary', size = 'default', tone = 'default', icon, iconEnd, pending = false, className, children, ...rest } = props;
   const classes = cx(
     'jr-button',
     `jr-button--${variant}`,
-    size === 'large' && 'jr-button--large',
+    size !== 'default' && `jr-button--${size}`,
+    tone === 'danger' && 'jr-button--danger',
     pending && 'jr-button--pending',
     className,
+  );
+  const label = (
+    <>
+      {icon && <span className="jr-button-icon" aria-hidden="true">{icon}</span>}
+      {children}
+      {iconEnd && <span className="jr-button-icon" aria-hidden="true">{iconEnd}</span>}
+    </>
   );
 
   if (rest.href !== undefined) {
@@ -72,7 +93,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
         {...(inactive ? { 'aria-disabled': true, tabIndex: -1, onClick: preventDefault } : {})}
         {...(pending ? { 'aria-busy': true } : {})}
       >
-        {children}
+        {label}
         {external && <ExternalMark />}
       </Component>
     );
@@ -88,7 +109,7 @@ export const Button = forwardRef<HTMLButtonElement | HTMLAnchorElement, ButtonPr
       disabled={disabled || pending}
       aria-busy={pending || undefined}
     >
-      {children}
+      {label}
     </button>
   );
 });

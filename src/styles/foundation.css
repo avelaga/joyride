@@ -1,0 +1,25 @@
+/* Joyride foundation utilities: shared animations and text helpers every component may use. */
+
+/* A refreshing icon turns once a second, linearly: progress, not decoration */
+@keyframes jr-spin {
+  to { transform: rotate(360deg); }
+}
+.jr-spin { animation: jr-spin var(--jr-duration-spin) linear infinite; }
+
+/* A pending status breathes: building, syncing, categorizing */
+@keyframes jr-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.jr-pulse { animation: jr-pulse var(--jr-duration-pulse) var(--jr-easing-standard) infinite; }
+
+/* Digits the same width, so numbers line up in columns and don't jitter as they change */
+.jr-tabular { font-variant-numeric: tabular-nums; }
+
+/* Monospace for code, counts and file names */
+.jr-mono { font-family: var(--jr-font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-spin,
+  .jr-pulse { animation: none; }
+}

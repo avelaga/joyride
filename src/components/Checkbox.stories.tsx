@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { Checkbox } from './Checkbox';
+import { TextField } from './TextField';
 
 const meta = {
   title: 'Components/Checkbox',
@@ -43,5 +44,13 @@ export const Group: Story = {
         </div>
       </div>
     );
+  },
+};
+
+/** Settings that only matter once the box is on, revealed under its label. */
+export const WithDetails: Story = {
+  args: {
+    label: 'Schedule for later',
+    details: <TextField label="Publish on" type="date" />,
   },
 };

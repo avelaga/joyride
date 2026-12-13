@@ -5,7 +5,6 @@
 .jr-field-input,
 .jr-panel--outlined {
   border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
-  border-radius: var(--jr-radius-none);
 }
 
 /* Keyboard focus: the one solid line, so focus never reads as an outline */
@@ -40,8 +39,8 @@
   background: transparent;
   color: var(--jr-color-text);
   font-family: var(--jr-font-button);
-  font-size: 14px;
-  font-weight: 400;
+  font-size: var(--jr-control-font);
+  font-weight: var(--jr-weight-ui);
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
@@ -81,7 +80,39 @@
 
 .jr-button--large {
   padding: var(--jr-space-button-large-y) var(--jr-space-button-large-x);
-  font-size: 16px;
+  font-size: var(--jr-control-font-large);
+}
+
+/* Small: for toolbars, table rows and dense tools. Matches a chip's height. */
+.jr-button--small {
+  padding: calc(var(--jr-space-chip-y) + 2px) var(--jr-space-chip-x);
+  font-size: var(--jr-control-font-small);
+}
+
+/* Icons beside the label take its colour and sit on its centre line */
+.jr-button-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+/* Danger: for destroying something. Colour backs up the words; it never replaces them. */
+.jr-button.jr-button--danger:not(.jr-button--primary) {
+  color: var(--jr-color-status-danger);
+  border-color: var(--jr-color-status-danger-line);
+}
+.jr-button.jr-button--danger.jr-button--primary {
+  background: var(--jr-color-status-danger);
+  border-color: var(--jr-color-status-danger);
+  color: var(--jr-color-bg);
+}
+.jr-button.jr-button--danger.jr-button--primary:not(:disabled, [aria-disabled='true']):hover {
+  background: var(--jr-color-status-danger);
+  opacity: 0.85;
+}
+.jr-button.jr-button--danger.jr-button--primary:not(:disabled, [aria-disabled='true']):active {
+  background: var(--jr-color-status-danger);
+  color: var(--jr-color-bg);
+  opacity: 0.7;
 }
 
 /* Pending: V2's sending pink, at full opacity although the button is disabled */
@@ -98,7 +129,7 @@
 .jr-label {
   font-family: var(--jr-font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text-muted);
@@ -113,7 +144,7 @@
   gap: var(--jr-space-meta-gap);
   font-family: var(--jr-font-body);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   line-height: 1.55;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -128,7 +159,7 @@
   gap: var(--jr-space-marker-gap);
   font-family: var(--jr-font-body);
   font-size: 11px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text);
@@ -162,7 +193,7 @@
 .jr-link--strong {
   font-family: var(--jr-font-strong);
   font-size: 15px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-strong);
   text-decoration: underline;
   text-decoration-color: var(--jr-color-underline);
   text-underline-offset: 5px;
@@ -172,7 +203,7 @@
 .jr-link--nav {
   font-family: var(--jr-font-body);
   font-size: 14px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--jr-color-text-muted);
@@ -185,7 +216,7 @@
 .jr-link--footer {
   font-family: var(--jr-font-display);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-display);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--jr-color-text-muted);
@@ -208,8 +239,8 @@
   background: var(--jr-color-bg);
   color: var(--jr-color-text);
   font-family: var(--jr-font-body);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--jr-control-font-large);
+  font-weight: var(--jr-weight-body);
   line-height: 1.55;
   transition: border-color var(--jr-duration-fade) var(--jr-easing-standard);
 }
@@ -220,10 +251,67 @@ textarea.jr-field-input { resize: vertical; min-height: 120px; }
 .jr-field-hint {
   font-family: var(--jr-font-body);
   font-size: 12px;
-  font-weight: 400;
+  font-weight: var(--jr-weight-ui);
   letter-spacing: 0.06em;
   color: var(--jr-color-text-muted);
 }
+/* A field with things inside its outline (prefix, suffix, a clear or reveal button): the
+   outline moves to the box, and the input inside is bare */
+.jr-field-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: text;
+}
+.jr-field-box:has(.jr-field-bare:focus-visible) {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+.jr-field-box:has(.jr-field-bare:disabled) { opacity: var(--jr-opacity-disabled); }
+.jr-field-bare {
+  all: unset;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+}
+.jr-field-bare::placeholder { color: var(--jr-color-text-muted); opacity: 1; }
+.jr-field-bare::-webkit-search-cancel-button { display: none; }
+.jr-field-affix {
+  display: inline-flex;
+  flex: none;
+  color: var(--jr-color-text-muted);
+}
+.jr-field-box .jr-field-button {
+  flex: none;
+  margin-block: calc(-1 * var(--jr-space-button-y) + 2px);
+  margin-right: calc(-1 * var(--jr-space-field-x) + 4px);
+  border-color: transparent;
+}
+
+/* Hint and count share a row: hint left, count right */
+.jr-field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.jr-field-count { margin-left: auto; white-space: nowrap; }
+.jr-field-count.is-full { color: var(--jr-color-text); }
+
+.jr-field--mono {
+  font-family: var(--jr-font-mono);
+  font-size: var(--jr-control-font);
+  font-weight: var(--jr-weight-ui);
+}
+.jr-field--grow { resize: none; overflow: hidden; min-height: 0; }
+textarea.jr-field-input.jr-field--grow,
+textarea.jr-field-bare.jr-field--grow { min-height: 0; }
+
+.jr-field--small .jr-field-input {
+  padding: calc(var(--jr-space-chip-y) + 2px) var(--jr-space-chip-x);
+  font-size: var(--jr-control-font);
+}
+
 /* Error: no red. The line turns solid and the message is in full white. */
 .jr-field--error .jr-field-input { border-style: solid; border-color: var(--jr-color-text); }
 .jr-field--error .jr-field-hint { color: var(--jr-color-text); }
@@ -253,4 +341,15 @@ textarea.jr-field-input { resize: vertical; min-height: 120px; }
   .jr-button,
   .jr-link,
   .jr-field-input { transition: none; }
+}
+
+/* Corner roles. Halftone squares everything (all 0); a theme can round them. */
+.jr-button,
+.jr-field-input { border-radius: var(--jr-radius-control); }
+.jr-panel,
+.jr-panel--outlined { border-radius: var(--jr-radius-panel); }
+
+/* Fields stay 16px on touch screens, in any density: smaller, and iOS zooms into a focused field */
+@media (pointer: coarse) {
+  .jr-field-input { font-size: max(16px, var(--jr-control-font-large)); }
 }

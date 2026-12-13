@@ -95,7 +95,7 @@ export function ToastProvider({ children, duration = 5000, label = 'Notification
               )}
             </div>
             <RadixToast.Close asChild>
-              <IconButton label="Close">
+              <IconButton label="Close" tooltip={false}>
                 <CloseIcon />
               </IconButton>
             </RadixToast.Close>

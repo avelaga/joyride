@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { Button } from './Button';
+import { ChevronDownIcon, TrashIcon } from './Icon';
 
 const meta = {
   title: 'Components/Button',
@@ -7,7 +8,8 @@ const meta = {
   args: { children: 'Shop merch' },
   argTypes: {
     variant: { control: 'inline-radio', options: ['secondary', 'primary'] },
-    size: { control: 'inline-radio', options: ['default', 'large'] },
+    size: { control: 'inline-radio', options: ['small', 'default', 'large'] },
+    tone: { control: 'inline-radio', options: ['default', 'danger'] },
   },
   parameters: {
     docs: {
@@ -91,6 +93,37 @@ export const InContext: Story = {
       <Button href="https://github.com/avelaga/pebble" external>
         View on GitHub
       </Button>
+    </div>
+  ),
+};
+
+/** Small: for toolbars, table rows and dense tools. */
+export const Small: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+      <Button size="small">Edit</Button>
+      <Button size="small" variant="primary">Publish</Button>
+      <Button size="small" tone="danger">Delete</Button>
+    </div>
+  ),
+};
+
+/** For destroying something. The colour backs up the words; it never replaces them. In Halftone the status colours are grayscale, so the word does all the work. */
+export const Danger: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16 }}>
+      <Button tone="danger" icon={<TrashIcon />}>Delete post</Button>
+      <Button tone="danger" variant="primary">Delete account</Button>
+    </div>
+  ),
+};
+
+/** Icons before or after the label. They're decorative: the words name the action. */
+export const WithIcons: Story = {
+  render: () => (
+    <div style={{ display: 'flex', gap: 16 }}>
+      <Button icon={<TrashIcon />}>Remove</Button>
+      <Button iconEnd={<ChevronDownIcon />}>Sort by date</Button>
     </div>
   ),
 };

@@ -7,7 +7,19 @@ export const tokens = {
     "strong": "var(--jr-font-strong)",
     "body": "var(--jr-font-body)",
     "name": "var(--jr-font-name)",
-    "button": "var(--jr-font-button)"
+    "button": "var(--jr-font-button)",
+    "mono": "var(--jr-font-mono)"
+  },
+  "weight": {
+    "body": "var(--jr-weight-body)",
+    "ui": "var(--jr-weight-ui)",
+    "display": "var(--jr-weight-display)",
+    "strong": "var(--jr-weight-strong)"
+  },
+  "control": {
+    "font": "var(--jr-control-font)",
+    "font-large": "var(--jr-control-font-large)",
+    "font-small": "var(--jr-control-font-small)"
   },
   "space": {
     "content-max": "var(--jr-space-content-max)",
@@ -25,10 +37,18 @@ export const tokens = {
     "field-gap": "var(--jr-space-field-gap)",
     "panel-y": "var(--jr-space-panel-y)",
     "panel-x": "var(--jr-space-panel-x)",
-    "bar": "var(--jr-space-bar)"
+    "bar": "var(--jr-space-bar)",
+    "cell-y": "var(--jr-space-cell-y)",
+    "cell-x": "var(--jr-space-cell-x)",
+    "chip-y": "var(--jr-space-chip-y)",
+    "chip-x": "var(--jr-space-chip-x)",
+    "toolbar-gap": "var(--jr-space-toolbar-gap)"
   },
   "radius": {
-    "none": "var(--jr-radius-none)"
+    "none": "var(--jr-radius-none)",
+    "control": "var(--jr-radius-control)",
+    "chip": "var(--jr-radius-chip)",
+    "panel": "var(--jr-radius-panel)"
   },
   "line": {
     "width": "var(--jr-line-width)",
@@ -42,7 +62,9 @@ export const tokens = {
     "sweep-out": "var(--jr-duration-sweep-out)",
     "photo": "var(--jr-duration-photo)",
     "page": "var(--jr-duration-page)",
-    "scroll": "var(--jr-duration-scroll)"
+    "scroll": "var(--jr-duration-scroll)",
+    "spin": "var(--jr-duration-spin)",
+    "pulse": "var(--jr-duration-pulse)"
   },
   "easing": {
     "standard": "var(--jr-easing-standard)",
@@ -108,10 +130,46 @@ export const tokens = {
       "on": "var(--jr-color-accent-on)"
     },
     "status": {
-      "success": "var(--jr-color-status-success)",
-      "warning": "var(--jr-color-status-warning)",
-      "danger": "var(--jr-color-status-danger)",
-      "info": "var(--jr-color-status-info)"
+      "success": {
+        "default": "var(--jr-color-status-success)",
+        "fill": "var(--jr-color-status-success-fill)",
+        "line": "var(--jr-color-status-success-line)"
+      },
+      "warning": {
+        "default": "var(--jr-color-status-warning)",
+        "fill": "var(--jr-color-status-warning-fill)",
+        "line": "var(--jr-color-status-warning-line)"
+      },
+      "danger": {
+        "default": "var(--jr-color-status-danger)",
+        "fill": "var(--jr-color-status-danger-fill)",
+        "line": "var(--jr-color-status-danger-line)"
+      },
+      "info": {
+        "default": "var(--jr-color-status-info)",
+        "fill": "var(--jr-color-status-info-fill)",
+        "line": "var(--jr-color-status-info-line)"
+      }
+    },
+    "delta": {
+      "positive": "var(--jr-color-delta-positive)",
+      "negative": "var(--jr-color-delta-negative)",
+      "neutral": "var(--jr-color-delta-neutral)"
+    },
+    "viz": {
+      "1": "var(--jr-color-viz-1)",
+      "2": "var(--jr-color-viz-2)",
+      "3": "var(--jr-color-viz-3)",
+      "4": "var(--jr-color-viz-4)",
+      "5": "var(--jr-color-viz-5)",
+      "6": "var(--jr-color-viz-6)",
+      "7": "var(--jr-color-viz-7)",
+      "8": "var(--jr-color-viz-8)",
+      "other": "var(--jr-color-viz-other)",
+      "grid": "var(--jr-color-viz-grid)",
+      "axis": "var(--jr-color-viz-axis)",
+      "reference": "var(--jr-color-viz-reference)",
+      "cursor": "var(--jr-color-viz-cursor)"
     }
   },
   "type": {
@@ -128,7 +186,11 @@ export const tokens = {
     "link-strong": "jr-type-link-strong",
     "logo": "jr-type-logo",
     "button": "jr-type-button",
-    "button-large": "jr-type-button-large"
+    "button-large": "jr-type-button-large",
+    "label-mono": "jr-type-label-mono",
+    "code": "jr-type-code",
+    "numeric": "jr-type-numeric",
+    "numeric-display": "jr-type-numeric-display"
   }
 } as const;
 
@@ -139,7 +201,19 @@ export const values = {
     "strong": "'Nimbus-Sans-Bol', 'Helvetica Neue', 'Arial', sans-serif",
     "body": "'Berthold-Akzidenz-Grotesk-Light-Extended', 'Helvetica Neue', 'Arial', sans-serif",
     "name": "'Basteleur-Moonlight', 'Georgia', serif",
-    "button": "'Arial', 'Helvetica Neue', sans-serif"
+    "button": "'Arial', 'Helvetica Neue', sans-serif",
+    "mono": "ui-monospace, 'SFMono-Regular', 'Menlo', 'Consolas', monospace"
+  },
+  "weight": {
+    "body": "700",
+    "ui": "400",
+    "display": "400",
+    "strong": "400"
+  },
+  "control": {
+    "font": "14px",
+    "font-large": "16px",
+    "font-small": "12px"
   },
   "space": {
     "content-max": "1360px",
@@ -157,10 +231,18 @@ export const values = {
     "field-gap": "8px",
     "panel-y": "20px",
     "panel-x": "24px",
-    "bar": "60px"
+    "bar": "60px",
+    "cell-y": "10px",
+    "cell-x": "16px",
+    "chip-y": "6px",
+    "chip-x": "10px",
+    "toolbar-gap": "4px"
   },
   "radius": {
-    "none": "0"
+    "none": "0",
+    "control": "0",
+    "chip": "0",
+    "panel": "0"
   },
   "line": {
     "width": "1px",
@@ -174,7 +256,9 @@ export const values = {
     "sweep-out": "0.7s",
     "photo": "1s",
     "page": "2.5s",
-    "scroll": "1.6s"
+    "scroll": "1.6s",
+    "spin": "1s",
+    "pulse": "2s"
   },
   "easing": {
     "standard": "ease",
@@ -233,6 +317,21 @@ export const values = {
       "default": "rgb(230, 44, 208)",
       "on": "#ffffff"
     },
+    "viz": {
+      "1": "#f2f2f2",
+      "2": "#c4c4c4",
+      "3": "#9a9a9a",
+      "4": "#767676",
+      "5": "#5c5c5c",
+      "6": "#e0e0e0",
+      "7": "#ababab",
+      "8": "#868686",
+      "other": "rgba(242, 242, 242, 0.4)",
+      "grid": "rgba(255, 255, 255, 0.12)",
+      "axis": "rgba(242, 242, 242, 0.62)",
+      "reference": "rgba(255, 255, 255, 0.55)",
+      "cursor": "rgba(255, 255, 255, 0.1)"
+    },
     "pressed": "rgba(242, 242, 242, 0.62)",
     "focus": "#f2f2f2",
     "accent": {
@@ -240,10 +339,31 @@ export const values = {
       "on": "#0e0e0e"
     },
     "status": {
-      "success": "#f2f2f2",
-      "warning": "#f2f2f2",
-      "danger": "#f2f2f2",
-      "info": "#f2f2f2"
+      "success": {
+        "default": "#f2f2f2",
+        "fill": "rgba(255, 255, 255, 0.1)",
+        "line": "rgba(255, 255, 255, 0.55)"
+      },
+      "warning": {
+        "default": "#f2f2f2",
+        "fill": "rgba(255, 255, 255, 0.1)",
+        "line": "rgba(255, 255, 255, 0.55)"
+      },
+      "danger": {
+        "default": "#f2f2f2",
+        "fill": "rgba(255, 255, 255, 0.1)",
+        "line": "rgba(255, 255, 255, 0.55)"
+      },
+      "info": {
+        "default": "#f2f2f2",
+        "fill": "rgba(255, 255, 255, 0.1)",
+        "line": "rgba(255, 255, 255, 0.55)"
+      }
+    },
+    "delta": {
+      "positive": "#f2f2f2",
+      "negative": "#f2f2f2",
+      "neutral": "rgba(242, 242, 242, 0.62)"
     }
   }
 } as const;
@@ -256,6 +376,10 @@ export const breakpoints = values.breakpoint;
  * data-jr-mode="dark" | "light" | "auto" on any element; auto follows the operating system.
  * The first theme, in its first mode, is the default on :root.
  */
-export const themes = [{"id":"halftone","modes":["dark","light"]}] as const;
+export const themes = [{"id":"halftone","modes":["dark","light"]},{"id":"dime","modes":["dark","light"]},{"id":"pebble","modes":["dark","light"]},{"id":"spool","modes":["dark","light"]}] as const;
 export type Theme = (typeof themes)[number]['id'];
 export type Mode = (typeof themes)[number]['modes'][number] | 'auto';
+
+/** Densities besides the default. Set one with data-jr-density="<id>" on any element. */
+export const densities = ["compact"] as const;
+export type Density = (typeof densities)[number] | 'default';
