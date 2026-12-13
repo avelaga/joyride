@@ -1,6 +1,6 @@
 {
   "name": "joyride",
-  "version": "1.0.0-alpha.0",
+  "version": "1.0.0",
   "description": "abhi velaga's design system: the tokens and React components behind abhi.work",
   "author": "abhi velaga",
   "license": "MIT",
