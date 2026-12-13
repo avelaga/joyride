@@ -1,0 +1,14 @@
+import { Meta } from '@storybook/blocks';
+import { BaseTable } from './TokenTable';
+
+<Meta title="Foundations/Line" />
+
+# Line
+
+One line on the whole site, 1px dotted, from V2's Say hi button. Buttons, fields, cards, panels and dividers are all drawn with it, in `color.line`. Use `color.line-soft` only for rows inside a box that is already outlined.
+
+Keyboard focus is the one solid line, in `color.focus`, `line.focus-offset` out from the element. Because it's solid, focus never reads as an outline.
+
+An outline groups things and separates them from their neighbours, so outline only what sits among other blocks.
+
+<BaseTable group="line" />

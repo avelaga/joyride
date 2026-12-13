@@ -1,0 +1,199 @@
+/* Joyride navigation and layout: Tabs, Accordion, Breadcrumb, Pagination, Stack, Grid, Container.
+   "Current" is shown the way the nav shows the current page: full text colour and a line,
+   never a colour. */
+
+/* Tabs: nav-style labels on the dotted line; the current tab gets a solid accent rule */
+.jr-tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--jr-space-nav-gap);
+  border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+}
+.jr-tab {
+  all: unset;
+  position: relative;
+  padding: 12px 0;
+  font-family: var(--jr-font-body);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+  cursor: pointer;
+  transition: color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-tab:hover:not([data-disabled]),
+.jr-tab[data-state='active'] { color: var(--jr-color-text); }
+/* The rule sits on the list's dotted line, covering it under the current tab */
+.jr-tab[data-state='active']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(-1 * var(--jr-line-width));
+  border-bottom: var(--jr-line-width) solid var(--jr-color-accent);
+}
+.jr-tab[data-disabled] { opacity: var(--jr-opacity-disabled); cursor: default; }
+.jr-tab-panel { padding-top: 24px; }
+.jr-tab-panel:focus-visible { outline: none; }
+
+/* Accordion: title bars like the site's sections, dotted rules between */
+.jr-accordion-item { border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line); }
+.jr-accordion-item:last-child { border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line); }
+.jr-accordion-heading { margin: 0; }
+.jr-accordion-trigger {
+  all: unset;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--jr-space-nav-gap);
+  width: 100%;
+  min-height: var(--jr-space-bar);
+  color: var(--jr-color-text);
+  cursor: pointer;
+}
+.jr-accordion-title {
+  font-family: var(--jr-font-display);
+  font-size: clamp(20px, 2.4vw, 30px);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.jr-accordion-chevron {
+  flex: none;
+  color: var(--jr-color-text-muted);
+  transition: transform var(--jr-duration-quick) var(--jr-easing-settle);
+}
+.jr-accordion-trigger[data-state='open'] .jr-accordion-chevron { transform: rotate(180deg); }
+.jr-accordion-trigger[data-disabled] { opacity: var(--jr-opacity-disabled); cursor: default; }
+.jr-accordion-content { overflow: hidden; }
+.jr-accordion-content[data-state='open'] { animation: jr-accordion-open var(--jr-duration-quick) var(--jr-easing-settle); }
+.jr-accordion-content[data-state='closed'] { animation: jr-accordion-close var(--jr-duration-quick) var(--jr-easing-settle); }
+.jr-accordion-body {
+  max-width: 720px;
+  padding-bottom: 24px;
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.65;
+  color: var(--jr-color-text-body);
+}
+@keyframes jr-accordion-open {
+  from { height: 0; }
+  to { height: var(--radix-accordion-content-height); }
+}
+@keyframes jr-accordion-close {
+  from { height: var(--radix-accordion-content-height); }
+  to { height: 0; }
+}
+
+/* Breadcrumb: a meta line; the current page in full text colour */
+.jr-breadcrumb-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--jr-font-body);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+}
+.jr-breadcrumb-item { display: inline-flex; align-items: center; }
+.jr-breadcrumb-sep {
+  padding-inline: var(--jr-space-meta-gap);
+  color: var(--jr-color-text-faint);
+}
+.jr-breadcrumb-link {
+  color: var(--jr-color-text-muted);
+  text-decoration: none;
+  transition: color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-breadcrumb-link:hover { color: var(--jr-color-text); }
+.jr-breadcrumb-current { color: var(--jr-color-text); }
+
+/* Pagination: dotted boxes like segmented options; the current page inverts */
+.jr-pagination-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.jr-page {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-page--step { padding: 0; width: 40px; }
+.jr-page:hover:not(:disabled, [data-disabled], .jr-page--current) { background: var(--jr-color-wash); }
+.jr-page--current {
+  background: var(--jr-color-text);
+  color: var(--jr-color-bg);
+  cursor: default;
+  transition: none;
+}
+.jr-page:disabled,
+.jr-page[data-disabled] { opacity: var(--jr-opacity-unavailable); cursor: default; }
+.jr-page-gap {
+  min-width: 24px;
+  text-align: center;
+  color: var(--jr-color-text-faint);
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+}
+
+/* Keyboard focus: the one solid line */
+.jr-tab:focus-visible,
+.jr-accordion-trigger:focus-visible,
+.jr-breadcrumb-link:focus-visible,
+.jr-page:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+
+/* Layout */
+.jr-stack { display: flex; min-width: 0; }
+.jr-grid { display: grid; min-width: 0; }
+.jr-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--jr-space-content-max) + 2 * var(--jr-space-gutter));
+  margin-inline: auto;
+  padding-inline: var(--jr-space-gutter);
+}
+@media (max-width: 600px) {
+  .jr-container { padding-inline: var(--jr-space-gutter-phone); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-tab,
+  .jr-accordion-chevron,
+  .jr-breadcrumb-link,
+  .jr-page { transition: none; }
+  .jr-accordion-content[data-state] { animation: none; }
+}

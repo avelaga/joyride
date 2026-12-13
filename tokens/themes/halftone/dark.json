@@ -1,0 +1,131 @@
+{
+  "$description": "Halftone, dark mode: abhi.work V3 (2026) and Halftone's default. Near-black, grayscale, one dotted line. The photos are the only colour the site needs, so there is no accent: primary actions stand out by contrast. Contrast ratios are against color.bg.",
+  "color": {
+    "$type": "color",
+    "bg": {
+      "$value": "#0e0e0e",
+      "$description": "The page, everywhere. Also the fill of panels and cards that hide the dot grid."
+    },
+    "surface": {
+      "$value": "#161616",
+      "$description": "A raised dark fill, used sparingly. Nearly invisible against bg on purpose: separate things with the line, not with shade."
+    },
+    "text": {
+      "default": {
+        "$value": "#f2f2f2",
+        "$description": "Headlines, titles, values, the current page. 16.9:1."
+      },
+      "body": {
+        "$value": "rgba(242, 242, 242, 0.85)",
+        "$description": "Running paragraphs. 12.5:1."
+      },
+      "muted": {
+        "$value": "rgba(242, 242, 242, 0.62)",
+        "$description": "Labels, meta lines, descriptions, links at rest. 7.0:1."
+      },
+      "faint": {
+        "$value": "rgba(242, 242, 242, 0.4)",
+        "$description": "Separators and the small footer line only. 3.5:1, below 4.5:1 for small text: never for anything a reader must read."
+      },
+      "dim": {
+        "$value": "rgba(242, 242, 242, 0.38)",
+        "$description": "Titles of cards stacked behind the front one. 3.3:1: it marks 'not now', and the title is bright again once its card is in front."
+      }
+    },
+    "line": {
+      "default": {
+        "$value": "rgba(255, 255, 255, 0.55)",
+        "$description": "THE line: every dotted outline and rule. 6.3:1."
+      },
+      "soft": {
+        "$value": "rgba(255, 255, 255, 0.3)",
+        "$description": "Rules between rows inside an already outlined box. 2.6:1: it divides, it doesn't outline."
+      },
+      "faint": {
+        "$value": "rgba(255, 255, 255, 0.12)",
+        "$description": "Placeholder frames only."
+      }
+    },
+    "underline": {
+      "$value": "rgba(255, 255, 255, 0.35)",
+      "$description": "A link's underline at rest. It brightens to text.default on hover."
+    },
+    "wash": {
+      "$value": "rgba(255, 255, 255, 0.1)",
+      "$description": "Hover and pressed fill of a secondary button or an option."
+    },
+    "pressed": {
+      "$value": "{color.text.muted}",
+      "$description": "Label of a secondary button while pressed: the label dims, as on primary (primary.on-pressed). Instant on press, fading back on release."
+    },
+    "grid-dot": {
+      "$value": "rgba(255, 255, 255, 0.14)",
+      "$description": "The animated dot grid behind every page."
+    },
+    "primary": {
+      "default": {
+        "$value": "#eaeaea",
+        "$description": "Fill of the one primary button."
+      },
+      "hover": {
+        "$value": "#ffffff",
+        "$description": "Primary fill on hover."
+      },
+      "border": {
+        "$value": "#949494",
+        "$description": "The primary button's dotted outline."
+      },
+      "on": {
+        "$value": "#000000",
+        "$description": "Label on primary. 17.5:1."
+      },
+      "on-pressed": {
+        "$value": "#adadad",
+        "$description": "Label while pressed, a flash of feedback. 1.9:1, kept from the site because it lasts only as long as the press."
+      }
+    },
+    "pending": {
+      "default": {
+        "$value": "rgb(230, 44, 208)",
+        "$description": "V2's 'sending' pink, while an action runs. The only colour in the interface, and it means one state only."
+      },
+      "on": {
+        "$value": "#ffffff",
+        "$description": "Label on pending. 3.7:1: passes only at 16px bold or larger, so pair it with the large button."
+      }
+    },
+    "focus": {
+      "$value": "{color.text.default}",
+      "$description": "Keyboard focus ring, 1px solid. 16.9:1."
+    },
+    "accent": {
+      "default": {
+        "$value": "{color.text.default}",
+        "$description": "The brand colour role, for the few things a project wants marked as its own (a selected tab's rule, a checked box's fill). Halftone has no accent, so it is the text colour. A future theme can give it a hue here without touching a component."
+      },
+      "on": {
+        "$value": "{color.bg}",
+        "$description": "Content on an accent fill (a checked checkbox's tick)."
+      }
+    },
+    "status": {
+      "$description": "States a component reports. Halftone is grayscale, so all four are the text colour and are told apart by their word and icon, never by colour alone. A theme may give them hues; the words and icons stay either way.",
+      "success": {
+        "$value": "{color.text.default}",
+        "$description": "Something worked: \"message received\"."
+      },
+      "warning": {
+        "$value": "{color.text.default}",
+        "$description": "Something needs attention but nothing failed."
+      },
+      "danger": {
+        "$value": "{color.text.default}",
+        "$description": "Something failed or is destructive. Field errors use this with a solid line."
+      },
+      "info": {
+        "$value": "{color.text.default}",
+        "$description": "Neutral news."
+      }
+    }
+  }
+}

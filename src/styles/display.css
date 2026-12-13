@@ -1,0 +1,361 @@
+/* Joyride display components: Card, Image, Badge, Table, Spinner, Progress, Skeleton, EmptyState,
+   and the invert sweep. Every value comes from tokens.css. */
+
+/* Invert sweep (useInvertSweep). The bar is pure white on purpose, in every mode: with
+   mix-blend-mode: difference, white is what inverts whatever it covers (light turns dark,
+   dark turns light). It's arithmetic, not a colour choice, so it isn't a token. */
+.jr-sweep {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Image: fades in once loaded, so nothing pops in half-drawn */
+.jr-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.jr-image--fade {
+  opacity: 0;
+  transition: opacity var(--jr-duration-photo) var(--jr-easing-standard);
+}
+.jr-image--fade.is-loaded { opacity: 1; }
+.jr-image-frame {
+  display: block;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+.jr-image--cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card: the home card */
+.jr-card {
+  container-type: inline-size;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  background: var(--jr-color-bg);
+  color: var(--jr-color-text);
+}
+.jr-card-bar {
+  position: relative;
+  /* Keeps the difference blend inside the card, against its solid fill */
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--jr-space-nav-gap);
+  min-height: var(--jr-space-bar);
+  padding: 0 16px;
+}
+.jr-card-title {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  /* Room for the italic overhang, which overflow: hidden would otherwise clip */
+  padding: 0.1em 0.2em 0.1em 0;
+}
+.jr-card .jr-card-title-link {
+  text-decoration: none;
+}
+.jr-card .jr-card-title-link:focus-visible {
+  outline: none;
+}
+/* Keyboard focus shows as the sweep plus the ring around the whole bar */
+.jr-card-bar:has(.jr-card-title-link:focus-visible) {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: calc(-1 * var(--jr-line-focus-offset));
+}
+.jr-card-meta { flex-shrink: 0; }
+
+.jr-card-body {
+  display: grid;
+  gap: 24px;
+  padding: 0 16px 16px;
+}
+@container (min-width: 720px) {
+  .jr-card-body:not(.jr-card-body--text) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+.jr-card-media {
+  position: relative;
+  overflow: hidden;
+  background: var(--jr-color-bg);
+}
+.jr-card-media > :is(img, video, .jr-image-frame) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jr-card-media .jr-image-frame > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.jr-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.jr-card-description {
+  color: var(--jr-color-text-muted);
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* Badge: a status word in a square dotted box */
+.jr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: var(--jr-line-width) var(--jr-line-style) currentColor;
+  font-family: var(--jr-font-body);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--jr-color-text-muted);
+}
+.jr-badge--success { color: var(--jr-color-status-success); }
+.jr-badge--warning { color: var(--jr-color-status-warning); }
+.jr-badge--danger { color: var(--jr-color-status-danger); }
+.jr-badge--info { color: var(--jr-color-status-info); }
+.jr-badge--solid {
+  border-style: solid;
+  border-color: var(--jr-color-text);
+  background: var(--jr-color-text);
+  color: var(--jr-color-bg);
+}
+
+/* Table */
+.jr-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.jr-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--jr-color-text);
+}
+.jr-table-caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 12px;
+}
+.jr-table-cell {
+  padding: 12px 16px 12px 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: inherit;
+}
+.jr-table-cell:last-child { padding-right: 0; }
+.jr-table-cell--numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.jr-table-head {
+  padding-top: 0;
+  border-bottom: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+  white-space: nowrap;
+}
+.jr-table-row + .jr-table-row > * {
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-soft);
+}
+.jr-table-rowhead { font-weight: inherit; }
+.jr-table-foot > * {
+  border-top: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+}
+
+/* Spinner: three squares lighting up in turn, a step every duration.fade */
+.jr-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--jr-color-text);
+}
+.jr-spinner-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+.jr-spinner-dots > span {
+  width: 4px;
+  height: 4px;
+  background: var(--jr-color-text-faint);
+  animation: jr-spinner-step calc(var(--jr-duration-fade) * 3) steps(1, end) infinite;
+}
+.jr-spinner-dots > span:nth-child(2) { animation-delay: var(--jr-duration-fade); }
+.jr-spinner-dots > span:nth-child(3) { animation-delay: calc(var(--jr-duration-fade) * 2); }
+@keyframes jr-spinner-step {
+  0% { background: var(--jr-color-text); }
+  33.333% { background: var(--jr-color-text-faint); }
+}
+/* The label is announced always; shown only when asked, or when the dots can't move */
+.jr-spinner-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.jr-spinner--labelled .jr-spinner-label {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-muted);
+}
+
+/* Progress: a dotted track with a solid fill */
+.jr-progress {
+  display: grid;
+  gap: 8px;
+}
+.jr-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+}
+.jr-progress-value {
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--jr-color-text-muted);
+}
+.jr-progress-track {
+  position: relative;
+  box-sizing: border-box;
+  height: 8px;
+  overflow: hidden;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+}
+.jr-progress-fill {
+  position: absolute;
+  inset: 1px;
+  background: var(--jr-color-text);
+  transform-origin: left;
+  transition: transform var(--jr-duration-fade) var(--jr-easing-standard);
+}
+/* Unknown amount: a short block drifts back and forth */
+.jr-progress--indeterminate .jr-progress-fill {
+  right: auto;
+  width: 30%;
+  animation: jr-progress-drift calc(var(--jr-duration-page) * 1.2) var(--jr-easing-standard) infinite alternate;
+}
+@keyframes jr-progress-drift {
+  from { left: 1px; }
+  to { left: calc(70% - 1px); }
+}
+
+/* Skeleton: a still frame, never a shimmer */
+.jr-skeleton {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  min-height: 1em;
+  padding: 16px;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line-faint);
+}
+.jr-skeleton-label {
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--jr-color-text-faint);
+  text-align: center;
+}
+
+/* EmptyState */
+.jr-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--jr-color-text);
+}
+.jr-empty--outlined {
+  padding: var(--jr-space-panel-y) var(--jr-space-panel-x);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  background: var(--jr-color-bg);
+}
+.jr-empty-title { margin: 0; }
+.jr-empty-description {
+  margin: 0;
+  max-width: 620px;
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--jr-color-text-muted);
+}
+.jr-empty-action { margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-image--fade { opacity: 1; transition: none; }
+  .jr-progress-fill { transition: none; }
+  .jr-progress--indeterminate .jr-progress-fill { animation: none; left: 1px; }
+  .jr-spinner-dots > span { animation: none; }
+  /* The dots can't show progress without moving, so the words do */
+  .jr-spinner-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    font-family: var(--jr-font-body);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--jr-color-text-muted);
+  }
+}

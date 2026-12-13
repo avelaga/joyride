@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/blocks';
+import { BaseTable } from './TokenTable';
+
+<Meta title="Foundations/Layers" />
+
+# Layers and breakpoints
+
+## Layers
+
+With no shadows, a layer is only a stacking order and a solid fill. A dialog separates from the page by its dotted outline and the backdrop behind it, never by depth. Toasts sit above dialogs, so a result is never hidden behind the thing that caused it.
+
+<BaseTable group="layer" />
+
+## Breakpoints
+
+From the site's media queries. CSS can't use custom properties inside `@media`, so write these values in media queries directly, or use the `breakpoints` export in JS.
+
+<BaseTable group="breakpoint" />

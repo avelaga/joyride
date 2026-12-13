@@ -1,0 +1,233 @@
+/* Joyride form controls: Checkbox, Switch, RadioGroup, Select, IconButton.
+   Checking, choosing and highlighting are direct actions, so they happen at once; only
+   the hover outline fades, and only the switch's thumb moves. */
+
+/* A control beside its label: checkbox, switch, radio */
+.jr-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.jr-choice-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.jr-choice-label {
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--jr-color-text);
+  cursor: pointer;
+}
+.jr-choice:has([data-disabled]) .jr-choice-label {
+  opacity: var(--jr-opacity-disabled);
+  cursor: default;
+}
+
+/* The boxes: 16px, square, in the dotted line, centred on the label's first line */
+.jr-checkbox,
+.jr-radio {
+  all: unset;
+  flex: none;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  cursor: pointer;
+  transition: border-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-checkbox:hover:not([data-disabled]),
+.jr-radio:hover:not([data-disabled]) { border-color: var(--jr-color-text); }
+.jr-checkbox[data-disabled],
+.jr-radio[data-disabled] { opacity: var(--jr-opacity-disabled); cursor: default; }
+
+/* Checked: a solid accent fill and a tick, instantly */
+.jr-checkbox:is([data-state='checked'], [data-state='indeterminate']) {
+  background: var(--jr-color-accent);
+  border-style: solid;
+  border-color: var(--jr-color-accent);
+  color: var(--jr-color-accent-on);
+  transition: none;
+}
+.jr-checkbox-indicator { display: grid; place-items: center; }
+.jr-checkbox[data-state='indeterminate'] .jr-checkbox-check,
+.jr-checkbox:not([data-state='indeterminate']) .jr-checkbox-dash { display: none; }
+
+/* Radio: the box turns solid and holds the system's one round shape, the dot */
+.jr-radio[data-state='checked'] {
+  border-style: solid;
+  border-color: var(--jr-color-text);
+  transition: none;
+}
+.jr-radio-dot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--jr-color-text);
+}
+.jr-radio-list {
+  display: grid;
+  gap: 12px;
+}
+
+/* Segmented: V3's size picker. Dotted boxes; the chosen one inverts. */
+.jr-segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.jr-segment {
+  all: unset;
+  box-sizing: border-box;
+  min-width: 52px;
+  padding: 10px 12px;
+  text-align: center;
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.55;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--jr-duration-fade) var(--jr-easing-standard),
+    color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-segment:hover:not([data-disabled], [data-state='checked']) { background: var(--jr-color-wash); }
+.jr-segment[data-state='checked'] {
+  background: var(--jr-color-text);
+  color: var(--jr-color-bg);
+  transition: none;
+}
+.jr-segment[data-disabled] {
+  opacity: var(--jr-opacity-unavailable);
+  text-decoration: line-through;
+  cursor: default;
+}
+
+/* Switch: a dotted track and a square thumb. On fills with accent; the thumb slides. */
+.jr-switch {
+  all: unset;
+  flex: none;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 32px;
+  height: 18px;
+  margin-top: 3px;
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  cursor: pointer;
+  transition: border-color var(--jr-duration-fade) var(--jr-easing-standard);
+}
+.jr-switch:hover:not([data-disabled]) { border-color: var(--jr-color-text); }
+.jr-switch[data-state='checked'] {
+  background: var(--jr-color-accent);
+  border-style: solid;
+  border-color: var(--jr-color-accent);
+  transition: none;
+}
+.jr-switch[data-disabled] { opacity: var(--jr-opacity-disabled); cursor: default; }
+.jr-switch-thumb {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: var(--jr-color-text-muted);
+  transform: translateX(3px);
+  transition: transform var(--jr-duration-quick) var(--jr-easing-settle);
+}
+.jr-switch[data-state='checked'] .jr-switch-thumb {
+  background: var(--jr-color-accent-on);
+  transform: translateX(17px);
+}
+
+/* Select: the trigger is a TextField-style field with a chevron */
+.jr-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.jr-select-trigger[data-placeholder] { color: var(--jr-color-text-muted); }
+.jr-select-trigger[data-disabled] { opacity: var(--jr-opacity-disabled); cursor: default; }
+.jr-select-icon {
+  display: flex;
+  color: var(--jr-color-text-muted);
+}
+
+.jr-select-content {
+  z-index: var(--jr-layer-dropdown);
+  box-sizing: border-box;
+  min-width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  overflow: hidden;
+  background: var(--jr-color-bg);
+  border: var(--jr-line-width) var(--jr-line-style) var(--jr-color-line);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+}
+.jr-select-viewport { padding: 4px 0; }
+.jr-select-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px var(--jr-space-field-x);
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+/* The highlighted option inverts, like a card title on hover */
+.jr-select-item[data-highlighted] {
+  background: var(--jr-color-text);
+  color: var(--jr-color-bg);
+}
+.jr-select-item[data-disabled] {
+  opacity: var(--jr-opacity-unavailable);
+  text-decoration: line-through;
+  cursor: default;
+}
+.jr-select-check { display: flex; }
+
+/* Icon button: square, and exactly Button's height, so the two line up in a row */
+.jr-button.jr-icon-button {
+  padding: 0;
+  width: calc(var(--jr-space-button-y) * 2 + 14px * 1.2 + var(--jr-line-width) * 2);
+  height: calc(var(--jr-space-button-y) * 2 + 14px * 1.2 + var(--jr-line-width) * 2);
+}
+.jr-button.jr-icon-button--large {
+  width: calc(var(--jr-space-button-large-y) * 2 + 16px * 1.2 + var(--jr-line-width) * 2);
+  height: calc(var(--jr-space-button-large-y) * 2 + 16px * 1.2 + var(--jr-line-width) * 2);
+}
+
+/* Keyboard focus: the one solid line */
+.jr-checkbox:focus-visible,
+.jr-radio:focus-visible,
+.jr-segment:focus-visible,
+.jr-switch:focus-visible {
+  outline: var(--jr-line-width) solid var(--jr-color-focus);
+  outline-offset: var(--jr-line-focus-offset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jr-checkbox,
+  .jr-radio,
+  .jr-segment,
+  .jr-switch,
+  .jr-switch-thumb { transition: none; }
+}

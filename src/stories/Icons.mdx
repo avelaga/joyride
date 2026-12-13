@@ -1,0 +1,16 @@
+import { Meta } from '@storybook/blocks';
+import { BaseTable, IconGallery } from './TokenTable';
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+A small set, drawn the way the rest of the system is drawn: 1px strokes, square ends, mitred corners, on a 16px grid. The stroke stays 1px at every size. Icons take `currentColor`, so they follow the text around them.
+
+Words do most of the work. Use an icon when a control has no room for one (a checkbox's tick, a select's chevron, a dialog's close), and give it a `label` when nothing beside it says what it means. In running text, the arrows stay characters: → for a link that stays on the site, `EXTERNAL_ARROW` (↗︎) for one that leaves it.
+
+<IconGallery />
+
+## Sizes
+
+<BaseTable group="icon" />

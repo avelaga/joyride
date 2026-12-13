@@ -1,0 +1,23 @@
+import { Meta } from '@storybook/blocks';
+import { BaseTable, TypeSpecimen } from './TokenTable';
+
+<Meta title="Foundations/Type" />
+
+# Type
+
+Four faces, each with one job.
+
+- **Display**, Nimbus Sans Bold Italic: headlines, and card and section titles in capitals. Bold and slanted, it carries energy without decoration.
+- **Body**, Akzidenz-Grotesk Light Extended: text at 700 and interface at 400. Only the Light face exists, so at 700 the browser thickens it. That faux bold is the look.
+- **Name**, Basteleur Moonlight: the name in the header and nowhere else. The one odd detail; keep it small.
+- **Button**, Arial: V2's Say hi button never set a font.
+
+Each style is a class, `.jr-type-<name>`. Capitals come from CSS, so write titles and labels in sentence case.
+
+<TypeSpecimen />
+
+## Families
+
+The package ships no font files. Nimbus Sans and Akzidenz-Grotesk are licensed to abhi.work, so the consumer declares `@font-face` for these family names. Basteleur is SIL OFL.
+
+<BaseTable group="font" />

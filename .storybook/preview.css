@@ -1,0 +1,41 @@
+/* abhi.work's faces, under the family names the tokens use. The files are copied from the
+   site by `npm run fonts` and are not committed. Without them, the fallbacks show. */
+@font-face {
+  font-family: 'Nimbus-Sans-BolIta';
+  src: url('/fonts/NimbusSanL-BolIta.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Nimbus-Sans-Bol';
+  src: url('/fonts/NimbusSanL-Bol.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Berthold-Akzidenz-Grotesk-Light-Extended';
+  src: url('/fonts/Berthold-Akzidenz-Grotesk-BE-Li.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Basteleur-Moonlight';
+  src: url('/fonts/Basteleur-Moonlight.woff2') format('woff2');
+  font-display: swap;
+}
+
+/* The canvas is the page: bg, body text, and the dot grid behind it */
+body.sb-show-main {
+  background-color: var(--jr-color-bg);
+  background-image: radial-gradient(circle, var(--jr-color-grid-dot) 1.2px, transparent 1.4px);
+  background-size: 16px 16px;
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Story canvases inside docs pages get the same ground */
+.docs-story {
+  background: var(--jr-color-bg);
+  color: var(--jr-color-text);
+  font-family: var(--jr-font-body);
+  font-weight: 700;
+}

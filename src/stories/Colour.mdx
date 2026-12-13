@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/blocks';
+import { ColourTable } from './TokenTable';
+
+<Meta title="Foundations/Colour" />
+
+# Colour
+
+Halftone is grayscale. Dark mode is abhi.work V3 and the default; light mode takes its cues from V2, which was a white site. Every role means the same thing in both modes. Switch modes with **Mode** in the toolbar, or `data-jr-mode="dark" | "light" | "auto"` on any element. `auto` follows the operating system.
+
+- **Text steps down** from `text` through `text-body` and `text-muted` to `text-faint`. Each step down is a step back in importance.
+- **No accent.** `accent` is a role for future themes; in Halftone it is the text colour. Primary actions stand out as a solid `primary` fill among dotted outlines.
+- **Status is told by word and icon**, never by colour alone. In Halftone all four status roles are the text colour; a theme may give them hues.
+- **`pending` is the only colour**, and it means one thing: an action is running.
+- **Some pairs are below 4.5:1 on purpose:** `text-faint`, `text-dim`, `line-soft`, and dark mode's `primary-on-pressed`. Their notes say where that's acceptable. Never use them for anything a reader must read.
+
+The swatches show each mode. The values and notes are dark mode's; light mode's are in `tokens/themes/halftone/light.json`.
+
+<ColourTable />

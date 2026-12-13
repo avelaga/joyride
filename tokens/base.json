@@ -1,0 +1,107 @@
+{
+  "$description": "Joyride tokens that don't change between themes. W3C Design Tokens format. Compiled by scripts/build-tokens.mjs into --jr-* CSS custom properties.",
+  "font": {
+    "$type": "fontFamily",
+    "$description": "Families are named as abhi.work declares them. The package ships no font files: Nimbus Sans and Akzidenz-Grotesk are licensed to the site, so the consumer declares @font-face for these names (see README).",
+    "display": { "$value": ["Nimbus-Sans-BolIta", "Helvetica Neue", "Arial", "sans-serif"], "$description": "Headlines, card and section titles, footer links. A bold italic face declared at weight normal, so use it at 400." },
+    "strong": { "$value": ["Nimbus-Sans-Bol", "Helvetica Neue", "Arial", "sans-serif"], "$description": "A card's own link. Upright bold, declared at weight normal." },
+    "body": { "$value": ["Berthold-Akzidenz-Grotesk-Light-Extended", "Helvetica Neue", "Arial", "sans-serif"], "$description": "Text at 700 (the browser thickens the only face, Light: that faux bold is the look) and interface at 400." },
+    "name": { "$value": ["Basteleur-Moonlight", "Georgia", "serif"], "$description": "The name in the header and nowhere else." },
+    "button": { "$value": ["Arial", "Helvetica Neue", "sans-serif"], "$description": "Button labels. V2's Say hi button never set a font, so it rendered in the browser's default." }
+  },
+  "space": {
+    "$type": "dimension",
+    "$description": "There is no spacing scale. These are the values the site uses, named by the job they do.",
+    "content-max": { "$value": "1360px", "$description": "The one content column. Backgrounds, the dot grid and the hero still run edge to edge." },
+    "gutter": { "$value": "max(40px, calc((100vw - 1360px) / 2))", "$description": "Side margin on desktop; grows on wide screens to keep content in the column." },
+    "gutter-phone": { "$value": "16px", "$description": "Text inset on phones. Photos and cards run edge to edge." },
+    "header": { "$value": "24px", "$description": "Header padding." },
+    "nav-gap": { "$value": "24px", "$description": "Between nav links; between a title and its meta line." },
+    "meta-gap": { "$value": "10px", "$description": "Between the items of a meta line and their separators." },
+    "marker-gap": { "$value": "8px", "$description": "Between a marker's dot and its word." },
+    "button-y": { "$value": "12px", "$description": "Button padding, top and bottom." },
+    "button-x": { "$value": "20px", "$description": "Button padding, left and right." },
+    "button-large-y": { "$value": "15px", "$description": "Large button padding, top and bottom." },
+    "button-large-x": { "$value": "26px", "$description": "Large button padding, left and right." },
+    "field-x": { "$value": "14px", "$description": "Text field padding, left and right." },
+    "field-gap": { "$value": "8px", "$description": "Between a field's label, input and hint." },
+    "panel-y": { "$value": "20px", "$description": "Panel padding, top and bottom (16px on phones)." },
+    "panel-x": { "$value": "24px", "$description": "Panel padding, left and right (16px on phones)." },
+    "bar": { "$value": "60px", "$description": "Height of a section title bar." }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0", "$description": "Everything. Square corners on buttons, fields, cards, panels and photos." }
+  },
+  "line": {
+    "$description": "One line on the whole site: 1px dotted, from V2's Say hi button. Its colour is color.line.",
+    "width": { "$type": "dimension", "$value": "1px", "$description": "Every outline and rule." },
+    "style": { "$type": "strokeStyle", "$value": "dotted", "$description": "Every outline and rule. The focus ring is the one solid line." },
+    "focus-offset": { "$type": "dimension", "$value": "3px", "$description": "Gap between an element and its focus ring." }
+  },
+  "duration": {
+    "$type": "duration",
+    "$description": "Slow on purpose. Motion shows state or guides, never decorates. Everything is instant under prefers-reduced-motion.",
+    "fade": { "$value": "0.7s", "$description": "V2's timing: link colours, button fills, underlines, titles dimming." },
+    "quick": { "$value": "0.3s", "$description": "Plain links inside a page." },
+    "sweep-in": { "$value": "1.1s", "$description": "The invert bar sweeping across a card title on hover." },
+    "sweep-out": { "$value": "0.7s", "$description": "The invert bar easing back when the pointer leaves." },
+    "photo": { "$value": "1s", "$description": "A photo fading in once it has loaded." },
+    "page": { "$value": "2.5s", "$description": "Every page fading in on arrival." },
+    "scroll": { "$value": "1.6s", "$description": "The eased scroll to a card when its title is clicked." }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "standard": { "$value": "ease", "$description": "Every fade and the sweep: V1's own curve." },
+    "settle": { "$value": [0.22, 1, 0.36, 1], "$description": "Things that land in place, like deck cards stepping back." }
+  },
+  "opacity": {
+    "$type": "number",
+    "disabled": { "$value": 0.6, "$description": "A disabled control." },
+    "unavailable": { "$value": 0.3, "$description": "An option that can't be chosen, together with a line-through." }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "Stacking order. With no shadows, a layer is only a z-index and a solid fill: overlays separate from the page by the dotted line, not by depth.",
+    "base": { "$value": 0, "$description": "The page." },
+    "sticky": { "$value": 100, "$description": "Sticky bars and stacked cards." },
+    "header": { "$value": 200, "$description": "The fixed header." },
+    "dropdown": { "$value": 300, "$description": "Menus, popovers and select lists." },
+    "overlay": { "$value": 400, "$description": "The backdrop behind a dialog or sheet." },
+    "modal": { "$value": 500, "$description": "Dialogs and sheets." },
+    "toast": { "$value": 600, "$description": "Toasts, above dialogs so a result is never hidden." },
+    "tooltip": { "$value": 700, "$description": "Tooltips, above everything." }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Width thresholds, from the site's media queries. CSS can't use custom properties in media queries, so use these values in @media rules, or the breakpoints export in JS.",
+    "phone": { "$value": "600px", "$description": "At or below: phone layout. Photos and cards run edge to edge." },
+    "tablet": { "$value": "900px", "$description": "At or below: single column. Panels tighten to 16px padding." },
+    "wide": { "$value": "1440px", "$description": "Above: the content column (1360px) stops growing and centres." }
+  },
+  "icon": {
+    "$type": "dimension",
+    "$description": "Icons are drawn with 1px strokes, square ends and mitred corners, like the rest of the line work.",
+    "sm": { "$value": "12px", "$description": "Inside small controls: a checkbox's tick, a select's chevron." },
+    "md": { "$value": "16px", "$description": "Default: beside text, in icon buttons." },
+    "lg": { "$value": "24px", "$description": "Standalone, like a dialog's close." }
+  },
+  "type": {
+    "$type": "typography",
+    "$description": "Compiled to .jr-type-* classes. Titles, labels, meta, nav and footer links are set in capitals by CSS, so write them in sentence case.",
+    "display-xl": { "$value": { "fontFamily": "{font.display}", "fontSize": "clamp(48px, 8vw, 96px)", "fontWeight": 400, "lineHeight": 0.98, "letterSpacing": "-0.03em" }, "$description": "Page headline." },
+    "display-lg": { "$value": { "fontFamily": "{font.display}", "fontSize": "clamp(36px, 4.4vw, 56px)", "fontWeight": 400, "lineHeight": 1.04, "letterSpacing": "-0.03em" }, "$description": "Project page title." },
+    "title": { "$value": { "fontFamily": "{font.display}", "fontSize": "clamp(20px, 2.4vw, 30px)", "fontWeight": 400, "lineHeight": 1.05, "letterSpacing": "0.02em", "textTransform": "uppercase" }, "$description": "Card and section titles." },
+    "lede": { "$value": { "fontFamily": "{font.body}", "fontSize": "18px", "fontWeight": 700, "lineHeight": 1.5 }, "$description": "One opening sentence under a headline, max 620px wide." },
+    "body": { "$value": { "fontFamily": "{font.body}", "fontSize": "16px", "fontWeight": 700, "lineHeight": 1.55 }, "$description": "Default text." },
+    "body-long": { "$value": { "fontFamily": "{font.body}", "fontSize": "16px", "fontWeight": 700, "lineHeight": 1.65 }, "$description": "Paragraphs of a write-up, in color.text.body, max 720px wide." },
+    "nav": { "$value": { "fontFamily": "{font.body}", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.55, "letterSpacing": "0.06em", "textTransform": "uppercase" }, "$description": "Header nav. True light weight: the interface is quieter than the text." },
+    "label": { "$value": { "fontFamily": "{font.body}", "fontSize": "12px", "fontWeight": 400, "lineHeight": 1.55, "letterSpacing": "0.14em", "textTransform": "uppercase" }, "$description": "Names a group of content." },
+    "meta": { "$value": { "fontFamily": "{font.body}", "fontSize": "11px", "fontWeight": 400, "lineHeight": 1.55, "letterSpacing": "0.14em", "textTransform": "uppercase" }, "$description": "Type and year beside a title." },
+    "footer": { "$value": { "fontFamily": "{font.display}", "fontSize": "12px", "fontWeight": 400, "lineHeight": 1.55, "letterSpacing": "0.14em", "textTransform": "uppercase" }, "$description": "Footer links." },
+    "link-strong": { "$value": { "fontFamily": "{font.strong}", "fontSize": "15px", "fontWeight": 400, "lineHeight": 1.55 }, "$description": "A card's own link, underlined." },
+    "logo": { "$value": { "fontFamily": "{font.name}", "fontSize": "22px", "fontWeight": 400, "lineHeight": 1.2, "letterSpacing": "0" }, "$description": "The name in the header." },
+    "button": { "$value": { "fontFamily": "{font.button}", "fontSize": "14px", "fontWeight": 400, "lineHeight": 1.2 }, "$description": "Button labels." },
+    "button-large": { "$value": { "fontFamily": "{font.button}", "fontSize": "16px", "fontWeight": 400, "lineHeight": 1.2 }, "$description": "The large button's label." }
+  }
+}

@@ -1,79 +1,102 @@
 # joyride
- a react ui component library by abhi velaga
 
-## side navigation bar
-<img src="https://media.giphy.com/media/YbFaD8r0EVXImIAa0B/giphy.gif" width="500" height="500" />
+The design system behind [abhi.work](https://abhi.work): design tokens and React components for a flat, dark, grayscale interface. The work (photos, video, music) supplies the colour and drama, so the interface stays calm. Anything that stands out does so by contrast, never by colour.
 
-an animating, mobile responsive navigation bar that's pinned to the top left of the desktop screen and renders two sets of differently styled links for use as page navigation links and external links
-
-*usage:*
-```jsx
-import { SideNav } from 'joyride';
-
-export default function App() {
-
-	const links = {
-		"internal" : [
-			{
-				"link" : "/about",
-				"title" : "ABOUT"
-			},
-			{
-				"link" : "/photo",
-				"title" : "PHOTO"
-			},
-			{
-				"link" : "/music",
-				"title" : "MUSIC"
-			},
-			{
-				"link" : "/software",
-				"title" : "SOFTWARE"
-			}
-		],
-		"external" : [
-			{
-				"link" : "https://open.spotify.com/artist/7JCVu8JTFAFrHqnYnGVPhi?si=wAs1clwUTiqOqS8e8RUJqg",
-				"title" : "SPOTIFY"
-			},
-			{
-				"link" : "https://www.instagram.com/abhi.velaga/",
-				"title" : "INSTAGRAM"
-			},
-			{
-				"link" : "https://www.instagram.com/abhi.film/",
-				"title" : "FILM INSTAGRAM"
-			},
-			{
-				"link" : "mailto:abhinav.velaga@utexas.edu",
-				"title" : "CONTACT"
-			}
-		]
-	};
-
-	return (
-		<div>
-			<SideNav title={"ABHI VELAGA"} subtitle={"austin, tx."} links={links}/>
-		</div>
-	)
-};
-
+```bash
+npm install joyride
 ```
 
-## square button
-<img src="https://media.giphy.com/media/JJNoyp1aoMiIAGIwXW/giphy.gif" />
-
-a simple button
-
-*usage:*
 ```jsx
-import { SquareButton } from 'joyride';
+import 'joyride/styles.css';
+import { Button, Link, Label, MetaLine, Marker, TextField, Divider, Panel } from 'joyride';
 
-export default function App() {
-	return (
-		<div>
-			<SquareButton text={"click me?"} onClick={() => console.log("i was indeed clicked")} />
-		</div>
-	)
-};
+<Button variant="primary">Shop merch</Button>
+<Button href="https://github.com/avelaga/pebble" external>View on GitHub</Button>
 ```
+
+React 18 or later. The bundle is marked `'use client'`, so it imports cleanly into Next.js server components. `Button` and `Link` take `as={NextLink}` for client-side navigation.
+
+## What's in it
+
+**Tokens.** Colour, type, space, line, motion and opacity, in the [W3C Design Tokens](https://tr.designtokens.org/format/) format under `tokens/`. They compile to `--jr-*` CSS custom properties and to `tokens` (var references) and `values` (raw values) in JS.
+
+```js
+import { tokens, values } from 'joyride';
+tokens.color.text.muted; // 'var(--jr-color-text-muted)'
+values.color.bg;         // '#0e0e0e', for a canvas or anything CSS can't reach
+```
+
+Type styles are classes: `.jr-type-title`, `.jr-type-label`, `.jr-type-body-long` and so on.
+
+**Components.** Interactive ones are built on [Radix Primitives](https://www.radix-ui.com/primitives), so focus, keyboard and screen reader behaviour come tested.
+
+| Group | Components |
+|---|---|
+| Actions and text | `Button`, `IconButton`, `Link`, `Label`, `MetaLine`, `Marker`, `Badge` |
+| Forms | `TextField`, `Checkbox`, `Switch`, `RadioGroup`, `Select` |
+| Overlays | `Dialog`, `Sheet`, `Popover`, `Tooltip`, `Menu`, `Toast` (`ToastProvider`, `useToast`) |
+| Navigation | `Tabs`, `Accordion`, `Breadcrumb`, `Pagination` |
+| Display | `Card`, `Image`, `Table`, `Spinner`, `Progress`, `Skeleton`, `EmptyState` |
+| Layout | `Container`, `Stack`, `Grid`, `Divider`, `Panel` |
+| Icons | `CheckIcon`, `ChevronDownIcon`, `CloseIcon` and seven more |
+
+Overlays render in a portal on `<body>`, so they take the mode set on `<html>`.
+
+**Themes and modes.** Joyride is the system, and each redesign of the site is a theme. Components and token names carry over; values change. The current theme is **Halftone** (abhi.work V3, 2026). Each theme has a dark and a light mode: Halftone dark is V3 and the default, and Halftone light takes its cues from V2's white site.
+
+```html
+<html data-jr-mode="auto">  <!-- dark | light | auto (follows the system) -->
+```
+
+Scope a theme with `data-jr-theme="<id>"`. Both attributes work on any element, so one section can be light inside a dark page.
+
+| Import | What |
+|---|---|
+| `joyride` | Components, icons, `tokens`, `values`, `breakpoints`, `themes`, `EXTERNAL_ARROW` |
+| `joyride/styles.css` | Tokens, type classes and component styles |
+| `joyride/tokens.css` | Tokens and type classes only |
+| `joyride/tokens/base.json`, `joyride/tokens/themes/halftone/dark.json`, `.../light.json` | The source tokens |
+
+## Fonts
+
+The package ships no font files. Nimbus Sans and Akzidenz-Grotesk are licensed to abhi.work, not to this package, so declare `@font-face` for these family names yourself. Without them, the fallbacks (Helvetica Neue, Arial, Georgia) show.
+
+| Family name | Face | Used for |
+|---|---|---|
+| `Nimbus-Sans-BolIta` | Nimbus Sans L Bold Italic | Headlines, titles, footer links |
+| `Nimbus-Sans-Bol` | Nimbus Sans L Bold | A card's own link |
+| `Berthold-Akzidenz-Grotesk-Light-Extended` | Akzidenz-Grotesk Light Extended | Body and interface |
+| `Basteleur-Moonlight` | Basteleur Moonlight (SIL OFL) | The name |
+
+Declare each at `font-weight: normal`. Joyride sets the body at 700 on purpose: only the Light face exists, and the browser's faux bold is the look.
+
+## Principles
+
+- **The work is loud; the interface is calm.**
+- **No accent colour.** The primary action is a solid light fill among dotted outlines.
+- **One line**, 1px dotted. Square everything. No shadows, gradients or rounded cards. Focus is the one solid line.
+- **Alignment is sacred.** Text keeps one left edge; effects bleed into the margin instead.
+- **Slow, purposeful motion.** 0.7s fades. Nothing moves to decorate, and nothing moves under `prefers-reduced-motion`.
+- **Labels say what things are**, not where they sit.
+
+## Development
+
+```bash
+npm install
+npm run fonts       # copies abhi.work's fonts for Storybook (from ../portfolio/public/fonts, gitignored)
+npm run storybook   # docs and every component, on localhost:6006
+npm test
+npm run build       # tokens, then dist/ via tsup
+```
+
+Edit tokens in `tokens/*.json`, never in `src/styles/tokens.css` or `src/tokens.ts`: `npm run tokens` regenerates both.
+
+## History
+
+- **0.1 (2021)** packaged two components from the site's first version, `SideNav` and `SquareButton`.
+- **V2** was never packaged. Its fonts, dotted line, 0.7s fades and sending pink carried into V3.
+- **1.0 (2026)** rebuilds Joyride from V3. See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+MIT, for the code. The fonts named above keep their own licenses.
